@@ -1,49 +1,2933 @@
+/* =========================================================
+   AceTek Education — Design System
+   Tokens and rules follow MASTER_DESIGN_PROMPT.md exactly.
+   ========================================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ---- Brand Color Tokens ---- */
+  --color-primary-50: #eeeffa;
+  --color-primary-100: #e7e8f5; /* Light Periwinkle Tint */
+  --color-primary-200: #c7caea;
+  --color-primary-300: #fcb040; /* Warm Gold Accent */
+  --color-primary-400: #f0983a; /* Amber Gold Hover */
+  --color-primary-500: #2c317a; /* Main Navy Accent */
+  --color-primary-600: #21245e; /* Navy Hover */
+  --color-primary-700: #1b1e4d; /* Midnight Navy Surface/Text */
+  --color-primary-800: #15173b; /* Deep Dark Navy */
+  --color-primary-900: #0f1029; /* Ultra Dark Navy */
+
+  /* ---- Neutral Tokens ---- */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f6f7f9;
+  --color-neutral-100: #eef0f3;
+  --color-neutral-200: #e4e7eb; /* Border Hairline */
+  --color-neutral-300: #d5dae0; /* Canvas Background */
+  --color-neutral-400: #a8b0bb;
+  --color-neutral-500: #8b95a1; /* Muted Text */
+  --color-neutral-600: #5f6b7a; /* Secondary Text */
+  --color-neutral-700: #434c59;
+  --color-neutral-800: #2a303a;
+  --color-neutral-900: #14171c; /* Heading Text */
+
+  /* ---- Tint Accents ---- */
+  --color-tint-blue: #dcedf7;
+  --color-tint-mint: #dff2ea;
+  --color-tint-sage: #dfe7d6;
+  --color-tint-lavender: #e7e8f5;
+
+  /* ---- Semantic Surfaces ---- */
+  --surface-page: var(--color-neutral-300);
+  --surface-sheet: var(--color-neutral-0);
+  --surface-card: var(--color-neutral-50);
+  --surface-dark: var(--color-primary-700);
+
+  /* ---- Radii & Elevation ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px; /* Sheet Container Radius */
+  --radius-pill: 999px; /* Buttons & Badges */
+
+  --shadow-card: 0 1px 2px rgba(20, 23, 28, 0.04);
+  --shadow-float: 0 8px 24px rgba(20, 23, 28, 0.1);
+  --shadow-pop: 0 16px 40px rgba(20, 23, 28, 0.14);
+
+  --border-hairline: 1px solid var(--color-neutral-200);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Now that the layout is edge-to-edge, the gutter scales with the viewport
+     instead of stepping at breakpoints — this keeps content off the screen
+     edges on wide monitors without a fixed-width container. */
+  --pad-x: clamp(20px, 5.2vw, 120px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  /* The sheet is full-bleed now, so the page surface matches it; the slate
+     --surface-page token would otherwise flash on overscroll. */
+  background: var(--surface-sheet);
+  color: var(--color-neutral-900);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
+img {
+  max-width: 100%;
+  display: block;
+}
 a {
   color: inherit;
   text-decoration: none;
 }
+button {
+  font: inherit;
+  cursor: pointer;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
-@media (prefers-color-scheme: dark) {
+/* =========================================================
+   Motion & scroll reveal system
+   ========================================================= */
+@keyframes acetekFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes acetekFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes acetekPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes acetekSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes acetekMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes caretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: var(--rd, 0ms);
+}
+[data-reveal='left'] {
+  transform: translateX(-32px);
+}
+[data-reveal='right'] {
+  transform: translateX(32px);
+}
+[data-reveal='scale'] {
+  transform: scale(0.95);
+}
+[data-reveal].rv-on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    color-scheme: dark;
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .float,
+  .marquee__track,
+  .caret,
+  .dot,
+  .person,
+  .aiviz__drift,
+  .aiviz__spark,
+  .aiviz__sparkGlyph,
+  .aiviz__pulse {
+    animation: none !important;
+  }
+  .aiviz__pulse,
+  .aiviz__glow {
+    display: none;
+  }
+  /* Pointer elasticity is motion too — hold the ribbons still. */
+  .aiviz__wave {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   Layout shell — canvas + floating sheet
+   ========================================================= */
+.canvas {
+  min-height: 100vh;
+}
+/* Full-bleed: no card, no gutters, no rounded corners. `overflow` is left
+   visible on purpose — clipping here would turn this into a scroll container
+   and stop the sticky nav from sticking. */
+.sheet {
+  width: 100%;
+  background: var(--surface-sheet);
+}
+/* Vertical rhythm scales with the viewport. The old flat 88px meant 176px of
+   padding on every section regardless of how much content it held, which read
+   as dead space on the shorter ones. */
+section {
+  padding: clamp(52px, 4.6vw, 76px) var(--pad-x);
+}
+
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-500);
+  color: #fff;
+  font-weight: 500;
+}
+.skipLink:focus {
+  left: 24px;
+}
+
+/* =========================================================
+   Typography helpers
+   ========================================================= */
+h1,
+.h1 {
+  font-size: clamp(32px, 8vw, 48px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+h2,
+.h2 {
+  font-size: clamp(28px, 4.4vw, 36px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+h3,
+.h3 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+.lede {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-neutral-600);
+  max-width: 56ch;
+}
+.muted {
+  color: var(--color-neutral-600);
+}
+.strongInk {
+  color: var(--color-neutral-900);
+  font-weight: 600;
+}
+.sectionHead {
+  max-width: 660px;
+  margin-bottom: 40px;
+}
+.sectionHead p {
+  margin-top: 14px;
+}
+
+/* When a head has both a title and a lede, set them side by side. Capped at
+   660px inside a now full-bleed layout, the stacked version stranded ~600px of
+   empty space to the right of every heading. */
+.sectionHead:has(p) {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 4vw, 72px);
+  align-items: end;
+}
+.sectionHead:has(p) .eyebrow {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-bottom: 14px;
+}
+/* No max-width here — the grid column already sets the measure. Capping it
+   again left the title short of its column and opened a gap far wider than
+   the intended column-gap. */
+.sectionHead:has(p) h2 {
+  max-width: none;
+}
+.sectionHead:has(p) p {
+  margin-top: 0;
+  padding-bottom: 5px;
+}
+
+.sectionHead--center,
+.sectionHead--center:has(p) {
+  display: block;
+  max-width: 660px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.sectionHead--center:has(p) h2 {
+  max-width: none;
+}
+
+@media (max-width: 860px) {
+  .sectionHead:has(p) {
+    display: block;
+  }
+  .sectionHead:has(p) h2 {
+    max-width: none;
+  }
+  .sectionHead:has(p) p {
+    margin-top: 14px;
+  }
+}
+
+/* Eyebrow badges */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-50);
+  color: var(--color-primary-500);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.eyebrow--dark {
+  background: rgba(252, 176, 64, 0.18);
+  color: var(--color-primary-300);
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary-500);
+  animation: acetekPulse 2.4s ease-in-out infinite;
+}
+.eyebrow--dark .dot {
+  background: var(--color-primary-300);
+}
+
+/* Signature mark: the gold slab lifted from the logo's "T" */
+.mark {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  white-space: nowrap;
+}
+.mark::after {
+  content: '';
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: 0.02em;
+  height: 0.34em;
+  background: var(--color-primary-300);
+  border-radius: 3px;
+  z-index: -1;
+}
+/* Deliberately no dark-background variant of .mark: the slab only covers 0.34em,
+   so dark slab-text would sit half on gold and half on navy. Use .accent
+   (solid gold type) over dark surfaces instead. */
+
+/* =========================================================
+   Buttons & links
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition:
+    background 0.22s var(--ease),
+    border-color 0.22s var(--ease),
+    transform 0.22s var(--ease),
+    box-shadow 0.22s var(--ease);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--color-primary-300);
+  outline-offset: 2px;
+}
+.btn--primary {
+  background: var(--color-primary-500);
+  color: #fff;
+}
+.btn--primary:hover {
+  background: var(--color-primary-600);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}
+.btn--secondary {
+  background: #fff;
+  border-color: var(--color-neutral-200);
+  color: var(--color-neutral-900);
+}
+.btn--secondary:hover {
+  background: var(--color-neutral-50);
+  border-color: var(--color-neutral-300);
+  transform: translateY(-2px);
+}
+.btn--gold {
+  background: var(--color-primary-300);
+  color: var(--color-primary-900);
+  font-weight: 600;
+}
+.btn--gold:hover {
+  background: var(--color-primary-400);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}
+.btn--ghostDark {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+.btn--ghostDark:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+.btn--block {
+  width: 100%;
+}
+
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  color: var(--color-primary-500);
+  transition: gap 0.22s var(--ease);
+}
+.textlink:hover {
+  gap: 12px;
+}
+.textlink--gold {
+  color: var(--color-primary-300);
+}
+.textlink:focus-visible {
+  outline: 3px solid var(--color-primary-300);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* =========================================================
+   Navigation
+   ========================================================= */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 var(--pad-x);
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid rgba(228, 231, 235, 0.9);
+  transition:
+    height 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+.nav.is-scrolled {
+  height: 62px;
+  box-shadow: 0 10px 34px rgba(11, 12, 14, 0.09);
+}
+.nav__logo img {
+  height: 34px;
+  width: auto;
+  transition: height 0.3s var(--ease);
+}
+.nav.is-scrolled .nav__logo img {
+  height: 28px;
+}
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.nav__link {
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-neutral-700);
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.nav__link:hover {
+  background: var(--color-neutral-50);
+  color: var(--color-neutral-900);
+}
+.nav__link[aria-current='page'] {
+  background: var(--color-tint-lavender);
+  color: var(--color-primary-700);
+  font-weight: 600;
+}
+.nav__cta {
+  margin-left: 12px;
+  padding: 10px 20px;
+  font-size: 14px;
+}
+.nav__burger {
+  display: none;
+  margin-left: auto;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: var(--border-hairline);
+  border-radius: var(--radius-pill);
+}
+.nav__burger span {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: var(--color-neutral-900);
+  position: relative;
+}
+.nav__burger span::before,
+.nav__burger span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 1.5px;
+  background: inherit;
+}
+.nav__burger span::before {
+  top: -5px;
+}
+.nav__burger span::after {
+  top: 5px;
+}
+
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px;
+  background: rgba(255, 255, 255, 0.98);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  overflow-y: auto;
+}
+.mobileMenu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+.mobileMenu__close {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline);
+  background: #fff;
+  font-size: 22px;
+  line-height: 1;
+}
+.mobileMenu a:not(.btn) {
+  padding: 16px 4px;
+  font-size: 20px;
+  font-weight: 600;
+  border-bottom: var(--border-hairline);
+}
+
+/* =========================================================
+   Hero
+   ========================================================= */
+/* Full-bleed photographic hero. The scrim gradients are listed BEFORE the photo
+   so they darken /hero.jpg when it exists and carry the whole background when it
+   does not — the hero never renders broken while that asset is missing. */
+.hero {
+  position: relative;
+  padding: 0;
+  min-height: min(86vh, 780px);
+  display: block;
+  overflow: hidden;
+  background-color: var(--color-primary-900);
+}
+
+/* Slides sit side by side; the track slides horizontally. */
+.hero__track {
+  display: flex;
+  min-height: min(86vh, 780px);
+  transition: transform 0.85s var(--ease);
+  will-change: transform;
+}
+.heroSlide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-primary-900);
+  /* Scrims first so they darken the photo. --slide-img is set per slide, and a
+     missing file simply leaves the gradients carrying it. */
+  background-image:
+    linear-gradient(
+      100deg,
+      rgba(15, 16, 41, 0.94) 0%,
+      rgba(15, 16, 41, 0.78) 38%,
+      rgba(15, 16, 41, 0.34) 66%,
+      rgba(15, 16, 41, 0.62) 100%
+    ),
+    radial-gradient(
+      circle at 72% 26%,
+      rgba(44, 49, 122, 0.8) 0%,
+      rgba(15, 16, 41, 0) 60%
+    ),
+    var(--slide-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* No separate dot control — .hero__cards is the indicator. */
+.hero__inner {
+  position: relative;
+  width: 100%;
+  padding: 104px var(--pad-x);
+}
+/* Sized in px, not ch: `ch` here would resolve against the 15px parent font
+   rather than the 60px headline and crush the h1 into four short lines. */
+.hero__copy {
+  max-width: 700px;
+}
+.hero h1 {
+  color: #fff;
+  font-size: clamp(34px, 5.2vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+  text-wrap: balance;
+}
+.hero .lede {
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 50ch;
+  font-size: clamp(16px, 1.4vw, 19px);
+}
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 36px;
+}
+.hero__cta .btn {
+  padding: 15px 30px;
+  font-size: 15.5px;
+}
+
+/* Gold accent word — solid type rather than the slab, which would fight
+   a photograph sitting behind it. */
+.accent {
+  color: var(--color-primary-300);
+}
+
+/* Compact banner for the non-home routes. The photographic hero stays
+   exclusive to the homepage; inner pages get this shorter navy variant. */
+.pageHero {
+  position: relative;
+  padding: clamp(60px, 5vw, 78px) var(--pad-x) clamp(54px, 4.4vw, 70px);
+  background-color: var(--color-primary-800);
+  background-image: radial-gradient(
+    circle at 78% 12%,
+    rgba(44, 49, 122, 0.85) 0%,
+    rgba(21, 23, 59, 0) 62%
+  );
+  overflow: hidden;
+}
+.pageHero h1 {
+  color: #fff;
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.pageHero .lede {
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 18px;
+  max-width: 54ch;
+}
+
+/**
+ * Light banner, for routes whose very next section is dark. Two navies stacked
+ * read as one slab no matter how the tones are stepped, so the fix is contrast:
+ * a light banner hands off to the dark band cleanly.
+ */
+.pageHero--light {
+  background-color: var(--color-neutral-50);
+  background-image: radial-gradient(
+    circle at 82% 14%,
+    rgba(231, 232, 245, 0.85) 0%,
+    rgba(246, 247, 249, 0) 60%
+  );
+  border-bottom: var(--border-hairline);
+}
+.pageHero--light h1 {
+  color: var(--color-neutral-900);
+}
+.pageHero--light .lede {
+  color: var(--color-neutral-600);
+}
+
+/* Banner with decorative artwork beside the copy. */
+.pageHero--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.pageHero__copy {
+  min-width: 0;
+}
+
+/* ---- Neural-network artwork ---- */
+/* Waves only — no panel, no chrome. Sits directly on the light banner. */
+.aiviz {
+  width: 100%;
+  max-width: 560px;
+  margin-left: auto;
+}
+.aiviz svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+/* Layer 1 — never stops. Each ribbon carries its own duration and phase, so
+   the set drifts out of sync instead of pumping together. */
+.aiviz__drift {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: aivizFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* Layer 2 — follows the pointer. `--mx`/`--my` are written on .aiviz by the
+   component; `--depth` is per ribbon, so nearer ones travel further and the
+   set separates into parallax as the cursor moves. The overshooting curve is
+   what makes it read as elastic rather than as a slide. */
+.aiviz__wave {
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--depth, 12) * 1px),
+    calc(var(--my, 0) * var(--depth, 12) * 0.55px),
+    0
+  );
+  transition: transform 1.05s cubic-bezier(0.22, 1.5, 0.36, 1);
+  will-change: transform;
+}
+
+@keyframes aivizFloat {
+  from {
+    transform: translateY(-8px) scaleY(0.96);
+  }
+  to {
+    transform: translateY(8px) scaleY(1.06);
+  }
+}
+
+/**
+ * Signal travelling the length of each line — the "connection" read.
+ *
+ * Safe alongside .aiviz__wave because this animates stroke-dashoffset, not
+ * transform, so it never competes with the pointer parallax.
+ *
+ * Hovering speeds the traffic up: the network reacts to you rather than just
+ * sliding under the cursor.
+ */
+.aiviz__pulse {
+  stroke-linecap: round;
+  stroke-dasharray: 0.06 0.94;
+  opacity: 0.85;
+  animation: aivizTravel 7s linear infinite;
+  animation-delay: var(--pd, 0s);
+}
+.aiviz:hover .aiviz__pulse {
+  animation-duration: 2.6s;
+  opacity: 1;
+}
+
+@keyframes aivizTravel {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Cursor light. Translated in SVG user units, which is why the multipliers are
+   large — the viewBox is 1440 across, not the element's pixel width. */
+.aiviz__glow {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(calc(var(--mx, 0) * 600px), calc(var(--my, 0) * 140px));
+  transition:
+    opacity 0.45s var(--ease),
+    transform 1.05s cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+.aiviz:hover .aiviz__glow {
+  opacity: 1;
+}
+
+/**
+ * Sparkles. These carry .aiviz__wave too, and that class owns `transform` for
+ * the pointer parallax — so the twinkle animates opacity ONLY. Animating
+ * transform here would beat the inline transform and kill the elasticity.
+ * The scale/rotate lives on the inner glyph, which has no such conflict.
+ */
+.aiviz__spark {
+  animation-name: aivizTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.aiviz__sparkGlyph {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aivizSparkPulse 6s ease-in-out infinite;
+  animation-delay: var(--sd, 0s);
+}
+
+@keyframes aivizTwinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes aivizSparkPulse {
+  0%,
+  100% {
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .pageHero--split {
+    grid-template-columns: 1fr;
+  }
+  .aiviz {
+    max-width: 320px;
+    margin: 8px auto 0;
+  }
+}
+
+/* Only applies to a dark banner: a light one already provides the contrast. */
+.pageHero:not(.pageHero--light) + .band {
+  background-color: var(--color-primary-700);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Glass eyebrow, for use over imagery. */
+.eyebrow--glass {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.eyebrow--glass .dot {
+  background: var(--color-primary-300);
+}
+
+/* Programme preview cards tucked into the hero's lower-right corner. */
+/**
+ * Scales to any slide count:
+ *   – capped width so the row can never run into the copy column;
+ *   – cards flex down to a 96px floor, so 4, 5 or 6 simply get narrower;
+ *   – past that the row scrolls instead of overflowing or wrapping.
+ */
+.hero__cards {
+  position: absolute;
+  right: var(--pad-x);
+  bottom: 40px;
+  display: flex;
+  gap: 14px;
+  z-index: 2;
+  /* Explicit width, not max-width: the row is absolutely positioned, so with
+     max-width it shrink-to-fits and the browser sizes flex items from their
+     96px floor rather than their 186px basis — every card came out 96px.
+     A definite width gives them real space to shrink within. */
+  width: min(58%, 820px);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+/**
+ * Right-aligns the row via an auto margin rather than justify-content:flex-end.
+ * With flex-end, once the cards overflow they spill past the START edge, where
+ * scrolling cannot reach them — the row reported scrollWidth === clientWidth
+ * while 12 cards were genuinely overflowing. An auto margin right-aligns while
+ * leaving overflow scrollable in the normal direction.
+ */
+.hero__cards > .hcard:first-child {
+  margin-inline-start: auto;
+}
+
+/* These are <button>s now — they select a slide — so they need the usual
+   button resets on top of the card styling. */
+.hcard {
+  position: relative;
+  display: block;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  /**
+   * Basis is the *preferred* size and the cards shrink from it — not `1 1 0`,
+   * which would give them nothing to grow from: .hero__cards is absolutely
+   * positioned, so it shrink-to-fits its content and every card collapsed to
+   * min-width. Extra slides now squeeze the row down to a 96px floor first,
+   * and only then does it scroll.
+   */
+  flex: 0 1 186px;
+  min-width: 96px;
+  height: 106px;
+  scroll-snap-align: end;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: var(--color-primary-700);
+  background-size: cover;
+  background-position: center;
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+.hcard:focus-visible {
+  outline: 3px solid var(--color-primary-300);
+  outline-offset: 3px;
+}
+.hcard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 16, 41, 0.1) 24%, rgba(15, 16, 41, 0.9) 100%);
+}
+.hcard__label {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  right: 14px;
+  bottom: 11px;
+}
+.hcard b {
+  display: block;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.hcard small {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+.hcard:hover,
+.hcard--active {
+  transform: translateY(-6px);
+  border-color: var(--color-primary-300);
+  box-shadow: var(--shadow-pop);
+}
+
+/* Prompt composer — the hero's thesis object */
+.composer {
+  background: var(--color-primary-700);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  color: #fff;
+  box-shadow: var(--shadow-pop);
+  position: relative;
+  background-image: radial-gradient(
+    circle at 88% 8%,
+    rgba(252, 176, 64, 0.16) 0%,
+    rgba(27, 30, 77, 0) 55%
+  );
+}
+.composer__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.composer__bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+.composer__bar i:first-child {
+  background: var(--color-primary-300);
+}
+.composer__bar em {
+  margin-left: auto;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--color-primary-200);
+  text-transform: uppercase;
+}
+.composer__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary-300);
+  margin-bottom: 10px;
+}
+.composer__input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  min-height: 96px;
+  color: #fff;
+}
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: var(--color-primary-300);
+  vertical-align: -2px;
+  margin-left: 2px;
+  animation: caretBlink 1s steps(1) infinite;
+}
+.composer__out {
+  margin-top: 20px;
+}
+.composer__out .composer__label {
+  color: var(--color-primary-200);
+}
+
+.badgeFloat {
+  position: absolute;
+  bottom: -26px;
+  left: -26px;
+  background: #fff;
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-pop);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.badgeFloat b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--color-neutral-900);
+}
+.badgeFloat small {
+  font-size: 11.5px;
+  color: var(--color-neutral-500);
+}
+.float {
+  animation: acetekFloat 7s ease-in-out infinite;
+}
+
+/* =========================================================
+   Chips
+   ========================================================= */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.chip--gold {
+  background: rgba(252, 176, 64, 0.18);
+  border-color: rgba(252, 176, 64, 0.32);
+  color: var(--color-primary-300);
+}
+.chips--reveal .chip {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.5s var(--ease);
+}
+.chips--reveal .chip.is-in {
+  opacity: 1;
+  transform: none;
+}
+.chips--light .chip {
+  background: var(--color-neutral-50);
+  border-color: var(--color-neutral-200);
+  color: var(--color-neutral-700);
+  font-weight: 400;
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.chips--light .chip:hover {
+  background: var(--color-primary-50);
+  border-color: var(--color-primary-200);
+  color: var(--color-primary-600);
+}
+
+/* =========================================================
+   Media — images, video, gallery
+   ========================================================= */
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-800);
+  border: var(--border-hairline);
+}
+.media--lg {
+  border-radius: var(--radius-lg);
+}
+.media--ring {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Image banner across the top of a programme card. */
+.prog__media {
+  margin: -34px -34px 24px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border: 0;
+}
+
+/* Thumbnail inside a student-project tile. */
+.proj__media {
+  margin: -22px -22px 4px;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border: 0;
+}
+
+.film {
+  margin: 0;
+  position: relative;
+}
+.film__player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--color-primary-900);
+  object-fit: cover;
+}
+.film__player:focus-visible {
+  outline: 3px solid var(--color-primary-300);
+  outline-offset: 3px;
+}
+.film__caption {
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: var(--color-neutral-600);
+}
+.band .film__caption {
+  color: var(--color-primary-200);
+}
+/* The campus film sits on the light neutral band rather than .band: it follows
+   the dark Why AI section, and two navies stacked read as a single slab. The
+   player's border is tuned for dark surfaces, so it needs the hairline here. */
+.filmBand {
+  background: var(--color-neutral-50);
+  border-top: var(--border-hairline);
+}
+.filmBand .film__player {
+  border-color: var(--color-neutral-200);
+}
+
+/* Student work cards. The previous version made the first tile span 2x2, but
+   the span applied to the reveal wrapper while the image kept its own
+   aspect-ratio and no grid-auto-rows was set — so tile 1 overflowed its area
+   and overlapped its neighbours. A uniform grid removes the whole failure mode. */
+.workGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.work {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+.work:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-float);
+  border-color: var(--color-primary-200);
+}
+.work__media {
+  border: 0;
+  border-radius: 0;
+}
+.work__body {
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.work__tag {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary-600);
+  background: var(--color-primary-50);
+  border-radius: var(--radius-pill);
+  padding: 5px 11px;
+  margin-bottom: 12px;
+}
+.work h3 {
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+.work__body > p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-neutral-600);
+  margin-bottom: 16px;
+}
+.work__skills {
+  margin-top: auto;
+}
+.work__skills .chip {
+  font-size: 11.5px;
+  padding: 5px 10px;
+}
+
+@media (max-width: 1080px) {
+  .workGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .workGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   About route
+   Ported from an inline-styled draft: fixed 1240px containers and hard-coded
+   64px padding were dropped in favour of the full-bleed shell and --pad-x, and
+   var(--color-black) (not a token here) mapped to --color-neutral-900.
+   ========================================================= */
+.aboutIntro {
+  padding-bottom: clamp(36px, 3vw, 52px);
+}
+.aboutIntro h1 {
+  max-width: 18ch;
+  margin-bottom: 18px;
+}
+.aboutIntro .lede {
+  max-width: 68ch;
+  margin-bottom: clamp(32px, 3.4vw, 44px);
+}
+.accent--ink {
+  color: var(--color-primary-500);
+}
+
+/* ---- Story timeline ---- */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--color-neutral-200);
+}
+.tl {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 110px minmax(0, 1fr) 280px;
+  gap: 26px;
+  align-items: start;
+}
+.tl__dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-tint-lavender);
+  border: 2px solid var(--color-primary-300);
+  position: relative;
+  z-index: 1;
+  display: flex;
+}
+.tl__dot::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-primary-500);
+  margin: auto;
+}
+.tl--brand .tl__dot {
+  background: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+}
+.tl--ink .tl__dot {
+  background: var(--color-neutral-900);
+  border-color: var(--color-neutral-900);
+}
+.tl--brand .tl__dot::after,
+.tl--ink .tl__dot::after {
+  background: #fff;
+}
+.tl__year {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-neutral-900);
+  padding-top: 3px;
+}
+.tl--brand .tl__year {
+  color: var(--color-primary-700);
+}
+.tl__body {
+  padding-top: 5px;
+}
+.tl__body b {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.tl__body p {
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--color-neutral-600);
+  max-width: 60ch;
+}
+.tl__media {
+  border-radius: var(--radius-lg);
+}
+
+/* ---- Vision / Mission / ACE ---- */
+.vmGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.vm {
+  border-radius: var(--radius-xl);
+  padding: clamp(30px, 3vw, 42px);
+}
+.vm--vision {
+  background: var(--color-tint-blue);
+}
+.vm--mission {
+  background: var(--color-tint-lavender);
+}
+.vm__label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-neutral-600);
+  margin-bottom: 14px;
+}
+.vm__lead {
+  font-size: clamp(21px, 2vw, 25px);
+  line-height: 1.35;
+  font-weight: 600;
+}
+.vm__body {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.aceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.ace {
+  background: var(--color-neutral-50);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  text-align: center;
+  transition: transform 0.35s var(--ease);
+}
+.ace:hover {
+  transform: translateY(-6px);
+}
+.ace__letter {
+  display: block;
+  font-size: 64px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--color-primary-500);
+  margin-bottom: 14px;
+}
+.ace b {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+.ace p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-neutral-600);
+}
+
+/* ---- Welcome message ---- */
+.welcome {
+  background: var(--color-neutral-50);
+  border: var(--border-hairline);
+  border-radius: var(--radius-xl);
+  padding: clamp(28px, 3.4vw, 56px);
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: clamp(28px, 3.6vw, 52px);
+  align-items: start;
+}
+.welcome__media {
+  border-radius: var(--radius-lg);
+}
+.welcome__quote {
+  margin: 0 0 20px;
+  font-size: clamp(20px, 2vw, 25px);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+.welcome__p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-neutral-600);
+  margin-bottom: 14px;
+}
+.welcome__name {
+  margin-top: 22px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.welcome__role {
+  font-size: 13.5px;
+  color: var(--color-neutral-600);
+}
+
+/* ---- Facilities ---- */
+.facilityGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 16px;
+}
+.facility--lead {
+  grid-row: span 2;
+}
+.facility--lead .media {
+  height: 100%;
+}
+.campusNote {
+  margin-top: 16px;
+  background: var(--color-neutral-50);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+}
+.campusNote b {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.campusNote p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-neutral-600);
+}
+
+/* ---- Team ---- */
+.tabs {
+  display: inline-flex;
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-pill);
+  padding: 5px;
+  gap: 4px;
+  margin-bottom: 32px;
+}
+.tabs__btn {
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 9px 20px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--color-neutral-600);
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+.tabs__btn:hover {
+  color: var(--color-neutral-900);
+}
+.tabs__btn.is-active {
+  background: var(--color-primary-500);
+  color: #fff;
+  box-shadow: var(--shadow-card);
+}
+.tabs__btn:focus-visible {
+  outline: 3px solid var(--color-primary-300);
+  outline-offset: 2px;
+}
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.person {
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  /* Self-contained entrance. These cards are re-created on every tab switch,
+     so they cannot rely on the mount-time [data-reveal] observer. */
+  animation: acetekFadeUp 0.55s var(--ease) both;
+  animation-delay: var(--rd, 0ms);
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+.person:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-float);
+}
+.person__media {
+  border: 0;
+  border-radius: 0;
+}
+.person__body {
+  padding: 18px 20px 22px;
+}
+.person__body b {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.person__body span {
+  font-size: 13px;
+  color: var(--color-neutral-600);
+}
+
+/* ---- Certifications ---- */
+.certGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.cert {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: var(--color-neutral-50);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+.cert__tag {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--color-tint-lavender);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-primary-500);
+}
+.cert b {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+.cert p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-neutral-600);
+}
+
+/* ---- Overseas centre ---- */
+.overseas {
+  background: var(--color-tint-sage);
+  border-radius: var(--radius-xl);
+  padding: clamp(28px, 3.4vw, 52px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(28px, 3.4vw, 44px);
+  align-items: center;
+}
+.overseas__title {
+  font-size: clamp(23px, 2.3vw, 28px);
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+.overseas__copy {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-neutral-700);
+  max-width: 60ch;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1080px) {
+  .tl {
+    grid-template-columns: 40px 100px minmax(0, 1fr);
+  }
+  .tl__media {
+    display: none;
+  }
+  .teamGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .facilityGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .facility--lead {
+    grid-row: auto;
+  }
+}
+@media (max-width: 860px) {
+  .vmGrid,
+  .aceGrid,
+  .certGrid,
+  .welcome,
+  .overseas {
+    grid-template-columns: 1fr;
+  }
+  .welcome__media {
+    max-width: 220px;
+  }
+}
+@media (max-width: 680px) {
+  .tl {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .tl__year {
+    font-size: 22px;
+  }
+  .tl__body {
+    grid-column: 2;
+  }
+  .timeline::before {
+    left: 15px;
+  }
+  .tl__dot {
+    width: 32px;
+    height: 32px;
+  }
+  .teamGrid,
+  .facilityGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Icon tiles
+   ========================================================= */
+.tile {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-tint-lavender);
+  color: var(--color-primary-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.tile--sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+}
+.tile--gold {
+  background: rgba(252, 176, 64, 0.16);
+  color: var(--color-primary-300);
+}
+.tile--blue {
+  background: var(--color-tint-blue);
+  color: #1d5c7e;
+}
+
+/* =========================================================
+   Journey rail (a real sequence, so numbering is earned)
+   ========================================================= */
+.rail {
+  background: var(--color-neutral-50);
+  border-top: var(--border-hairline);
+  border-bottom: var(--border-hairline);
+  padding: 44px var(--pad-x);
+}
+.rail__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.rail__step {
+  padding: 0 28px;
+  border-left: var(--border-hairline);
+}
+.rail__step:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.rail__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-primary-500);
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 8px;
+}
+.rail__step b {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.rail__step p {
+  font-size: 13.5px;
+  color: var(--color-neutral-600);
+  line-height: 1.5;
+}
+
+/* =========================================================
+   Generic grids & cards
+   ========================================================= */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+.stackP {
+  display: grid;
+  gap: 16px;
+}
+/* Fixed 3 columns rather than auto-fit: at this content width auto-fit
+   resolved to 4, leaving the 6-card set as 4 + 2 with two empty cells. */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 1080px) {
+  .grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+/* Gold rule that wipes in on hover — the flat grey panels had no state at all. */
+.card--hover::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--color-primary-300);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.card--hover:hover::before {
+  transform: scaleX(1);
+}
+.card--hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-float);
+  border-color: var(--color-primary-200);
+}
+.card .tile {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  margin-bottom: 18px;
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.card--hover:hover .tile {
+  background: var(--color-primary-500);
+  color: #fff;
+}
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+.card p {
+  font-size: 14.5px;
+  color: var(--color-neutral-600);
+  line-height: 1.55;
+}
+.card--dark {
+  background: var(--surface-dark);
+  border-color: transparent;
+  color: #fff;
+}
+.card--dark h3 {
+  color: #fff;
+}
+.card--dark p {
+  color: var(--color-primary-100);
+}
+
+/* Values grid */
+.valueGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.value {
+  background: var(--surface-card);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 22px;
+}
+.value .tile {
+  margin-bottom: 14px;
+}
+.value b {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+.value p {
+  font-size: 13.5px;
+  color: var(--color-neutral-600);
+  line-height: 1.5;
+}
+.value--wide {
+  grid-column: 1 / -1;
+}
+
+/* Values as a full-width row beneath the split rather than a column beside it. */
+.valueGrid--row {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-top: 28px;
+}
+/* Description sits directly under its title. Pushing it to the card bottom
+   with margin-top:auto left a gap that read as broken. */
+.valueGrid--row .value {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================================
+   Programmes
+   ========================================================= */
+.progGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.prog {
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+.prog:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-pop);
+  border-color: var(--color-neutral-300);
+}
+.prog__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.prog__tile {
+  width: 52px;
+  height: 52px;
+}
+.prog__kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-neutral-500);
+}
+.prog h3 {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.prog__desc {
+  font-size: 15px;
+  color: var(--color-neutral-600);
+  margin-bottom: 24px;
+}
+.prog__sub {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-neutral-500);
+  margin-bottom: 12px;
+}
+.prog__for {
+  margin: 22px 0 26px;
+  padding-top: 20px;
+  border-top: var(--border-hairline);
+  font-size: 13.5px;
+  color: var(--color-neutral-600);
+}
+.prog__for b {
+  color: var(--color-neutral-900);
+  font-weight: 600;
+}
+.prog__foot {
+  margin-top: auto;
+}
+
+/* =========================================================
+   Why AI — industries grid + AI in curriculum
+   ========================================================= */
+.industryGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.industry {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+.industry:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary-200);
+}
+.industry b {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.aiProgGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.aiProg {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 30px 32px;
+  box-shadow: var(--shadow-card);
+}
+.aiProg h3 {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.aiProg__topics {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.aiProg__topics li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-neutral-800);
+}
+.aiProg__topics svg {
+  color: var(--color-primary-500);
+  flex: none;
+}
+.aiProg .textlink {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (max-width: 1080px) {
+  .industryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .industryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .aiProgGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Courses — listing + detail
+   ========================================================= */
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.courseCard {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+.courseCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-pop);
+  border-color: var(--color-primary-200);
+}
+.courseCard__media {
+  border: 0;
+  border-radius: 0;
+}
+.courseCard__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 28px 30px 30px;
+}
+.courseCard h3 {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  margin: 4px 0 10px;
+}
+.courseCard__desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-neutral-600);
+}
+.courseCard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 18px 0;
+  padding: 14px 0;
+  border-top: var(--border-hairline);
+  border-bottom: var(--border-hairline);
+}
+.courseCard__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-neutral-700);
+}
+.courseCard__meta svg {
+  color: var(--color-primary-500);
+}
+.courseCard__chips {
+  margin-bottom: 24px;
+}
+.chip--more {
+  background: var(--color-primary-50);
+  border-color: var(--color-primary-200);
+  color: var(--color-primary-600);
+  font-weight: 500;
+}
+.courseCard__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+}
+
+/* Learning-approach tiles */
+.approach {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+.approach__item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 20px;
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+.approach__item b {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.approach--compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 12px;
+}
+.approach--compact .approach__item {
+  background: var(--surface-card);
+}
+
+/* Curriculum list on the detail page */
+.curriculum {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.curriculum__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+.curriculum__item:hover {
+  border-color: var(--color-primary-200);
+  transform: translateY(-2px);
+}
+.curriculum__n {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-primary-300);
+  padding-top: 2px;
+}
+.curriculum__item b {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.checklist--single {
+  grid-template-columns: 1fr;
+}
+
+.roleList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.roleList li {
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  border: var(--border-hairline);
+  font-size: 14px;
+  color: var(--color-neutral-700);
+}
+
+.otherCourse {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.otherCourse__media {
+  border-radius: var(--radius-md);
+}
+.otherCourse__body h3 {
+  font-size: 20px;
+  margin: 4px 0 8px;
+}
+.otherCourse__body p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--color-neutral-600);
+  margin-bottom: 18px;
+}
+
+@media (max-width: 1080px) {
+  .approach {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .curriculum {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .courseGrid {
+    grid-template-columns: 1fr;
+  }
+  .approach {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .curriculum {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .otherCourse {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .curriculum {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Dark AI band
+   ========================================================= */
+.band {
+  background: var(--color-primary-800);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.band::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  left: -80px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(44, 49, 122, 0.55) 0%, rgba(21, 23, 59, 0) 70%);
+}
+.band .sectionHead,
+.band .benefitGrid,
+.band .marquee {
+  position: relative;
+}
+.band h2 {
+  color: #fff;
+}
+.band .lede {
+  color: var(--color-primary-100);
+}
+.benefitGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 28px;
+}
+/* The prompt composer moved out of the hero and lives here, beside the
+   benefits, where an actual AI workspace is the point being made. */
+.bandSplit {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 0.86fr;
+  gap: 52px;
+  align-items: start;
+}
+.bandSplit .benefitGrid {
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 28px;
+}
+.bandSplit .composer {
+  background-color: rgba(15, 16, 41, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+/* Anchors .badgeFloat, which is absolutely positioned and would otherwise
+   resolve against .band and collide with the benefits column. */
+.composerWrap {
+  position: relative;
+}
+.benefit {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.benefit .tile {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 16px;
+}
+.benefit b {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.benefit p {
+  font-size: 14px;
+  color: var(--color-primary-100);
+  line-height: 1.55;
+}
+
+.marquee {
+  margin-top: 56px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary-300);
+  margin-bottom: 16px;
+}
+.marquee__track {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+  animation: acetekMarquee 34s linear infinite;
+}
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+.marquee .chip {
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Traineeships & careers
+   ========================================================= */
+.checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 22px;
+  margin-top: 20px;
+}
+.checklist li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14.5px;
+  color: var(--color-neutral-700);
+}
+.checklist svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--color-primary-500);
+}
+
+.paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.path {
+  background: var(--surface-card);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 26px;
+}
+.path__h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: var(--border-hairline);
+}
+.path__h b {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary-600);
+}
+.path li {
+  font-size: 14px;
+  color: var(--color-neutral-700);
+  padding: 6px 0;
+}
+.path li + li {
+  border-top: 1px dashed var(--color-neutral-200);
+}
+
+/* =========================================================
+   Student projects
+   ========================================================= */
+.projGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.proj {
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+.proj:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-float);
+  background: var(--color-neutral-50);
+}
+.proj__n {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-neutral-400);
+}
+.proj b {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+.faq {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.faq__item {
+  border-bottom: var(--border-hairline);
+}
+.faq__q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: left;
+  padding: 24px 0;
+  background: none;
+  border: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+.faq__q:focus-visible {
+  outline: 3px solid var(--color-primary-300);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+.faq__ic {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-primary-50);
+  color: var(--color-primary-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.3s var(--ease),
+    background 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.faq__q[aria-expanded='true'] .faq__ic {
+  transform: rotate(45deg);
+  background: var(--color-primary-500);
+  color: #fff;
+}
+.faq__a {
+  overflow: hidden;
+  transition: height 0.4s var(--ease);
+}
+.faq__a p {
+  padding: 0 60px 26px 0;
+  color: var(--color-neutral-600);
+}
+
+/* =========================================================
+   Enquiry
+   ========================================================= */
+.enquire {
+  background: var(--color-neutral-50);
+  border-top: var(--border-hairline);
+}
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-content: start;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.field--full {
+  grid-column: 1 / -1;
+}
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-neutral-700);
+}
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  font-size: 14.5px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-neutral-200);
+  background: #fff;
+  color: var(--color-neutral-900);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 118px;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 0;
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px rgba(44, 49, 122, 0.14);
+}
+.form__note {
+  grid-column: 1 / -1;
+  font-size: 12.5px;
+  color: var(--color-neutral-500);
+}
+.form__status {
+  grid-column: 1 / -1;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-primary-600);
+  background: var(--color-primary-50);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+}
+
+.contactCard {
+  background: var(--surface-dark);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  margin-top: 32px;
+}
+.contactCard h3 {
+  color: #fff;
+  margin-bottom: 8px;
+}
+.contactCard p {
+  color: var(--color-primary-100);
+  font-size: 15px;
+}
+.contactList {
+  margin-top: 26px;
+  display: grid;
+  gap: 2px;
+}
+.contactList a,
+.contactList span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  font-size: 14.5px;
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.contactList svg {
+  color: var(--color-primary-300);
+  flex: none;
+}
+.contactList a:hover {
+  color: var(--color-primary-300);
+}
+
+/* =========================================================
+   Final CTA & footer
+   ========================================================= */
+.cta {
+  background: var(--color-primary-700);
+  color: #fff;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(
+    circle at 50% 120%,
+    rgba(252, 176, 64, 0.2) 0%,
+    rgba(27, 30, 77, 0) 60%
+  );
+}
+/* Short banner — it held more padding than content before. */
+.cta {
+  padding-top: clamp(48px, 3.8vw, 62px);
+  padding-bottom: clamp(48px, 3.8vw, 62px);
+}
+.cta h2 {
+  color: #fff;
+  max-width: 18ch;
+  margin: 0 auto 14px;
+}
+.cta p {
+  color: var(--color-primary-100);
+  font-size: 18px;
+  max-width: 52ch;
+  margin: 0 auto 26px;
+}
+.cta__row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.footer {
+  background: var(--color-primary-900);
+  color: #fff;
+  padding: 64px var(--pad-x) 32px;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.wordmark span {
+  position: relative;
+  z-index: 1;
+}
+.wordmark .t::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 0.1em;
+  height: 0.32em;
+  background: var(--color-primary-300);
+  z-index: -1;
+}
+.footer__badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-500);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.footer__grid p {
+  color: var(--color-primary-200);
+  font-size: 14px;
+  margin-top: 18px;
+  max-width: 34ch;
+}
+.footer h4 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary-300);
+  margin-bottom: 18px;
+}
+.footer li {
+  padding: 6px 0;
+}
+.footer li a {
+  font-size: 14px;
+  color: var(--color-primary-100);
+}
+.footer li a:hover {
+  color: #fff;
+}
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 26px;
+  font-size: 13px;
+  color: var(--color-neutral-500);
+}
+.footer__bottom em {
+  font-style: normal;
+  color: var(--color-primary-200);
+}
+
+/* =========================================================
+   Responsive (<= 860px per spec)
+   ========================================================= */
+@media (max-width: 1080px) {
+  /**
+   * Collapse the thumbnails into bars rather than hiding them — they are now
+   * the only slide control, so hiding them would leave no way to navigate.
+   * Same buttons, same count, smaller presentation.
+   */
+  .hero__cards {
+    left: var(--pad-x);
+    right: auto;
+    bottom: 34px;
+    gap: 8px;
+    width: auto;
+    max-width: calc(100% - var(--pad-x) * 2);
+    overflow: visible;
+  }
+  /* Bars are left-aligned on small screens. */
+  .hero__cards > .hcard:first-child {
+    margin-inline-start: 0;
+  }
+  .hcard {
+    flex: 0 0 28px;
+    min-width: 0;
+    max-width: none;
+    height: 4px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    box-shadow: none;
+    /* Beats the inline background-image set per card in Hero.tsx. */
+    background-image: none !important;
+    background-color: rgba(255, 255, 255, 0.32);
+  }
+  .hcard::after,
+  .hcard__label {
+    display: none;
+  }
+  .hcard:hover,
+  .hcard--active {
+    transform: none;
+    box-shadow: none;
+  }
+  .hcard--active {
+    flex-basis: 44px;
+    background-color: var(--color-primary-300);
+    border-color: transparent;
+  }
+  .bandSplit {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  section {
+    padding: 56px var(--pad-x);
+  }
+  .hero {
+    min-height: 0;
+  }
+  .hero__track {
+    min-height: 0;
+  }
+  .hero__inner {
+    /* Extra bottom padding clears the collapsed indicator bars. */
+    padding: 68px var(--pad-x) 92px;
+  }
+  .nav__links {
+    display: none;
+  }
+  .nav__burger {
+    display: flex;
+  }
+  .split,
+  .progGrid,
+  .valueGrid,
+  .checklist,
+  .form,
+  .rail__grid {
+    grid-template-columns: 1fr;
+  }
+  .rail {
+    padding: 32px var(--pad-x);
+  }
+  .rail__step {
+    padding: 20px 0;
+    border-left: 0;
+    border-top: var(--border-hairline);
+  }
+  .rail__step:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .badgeFloat {
+    position: static;
+    margin-top: 18px;
+    animation: none;
+  }
+  .faq__a p {
+    padding-right: 0;
+  }
+  .footer {
+    padding: 48px var(--pad-x) 28px;
+  }
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 }
