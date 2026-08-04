@@ -1,0 +1,715 @@
+/**
+ * Site copy for AceTek Education.
+ * Transcribed verbatim from AceTek_Education_Website_Content.md so the
+ * markdown stays the single source of truth for wording.
+ */
+
+import type { IconName } from "../components/Icons";
+
+/** Single source of truth for every internal path. */
+export const routes = {
+  home: "/",
+  about: "/about",
+  courses: "/courses",
+  whyAi: "/why-ai",
+  traineeships: "/traineeships",
+  careers: "/careers",
+  enquire: "/enquire",
+} as const;
+
+export const navLinks = [
+  { label: "Home", href: routes.home },
+  { label: "About", href: routes.about },
+  { label: "Courses", href: routes.courses },
+  { label: "Why AI", href: routes.whyAi },
+  { label: "Traineeships", href: routes.traineeships },
+  { label: "Careers", href: routes.careers },
+] as const;
+
+/** Banner copy and <head> metadata for each non-home route. */
+export const pages = {
+  about: {
+    eyebrow: "About Us",
+    title: "A specialist institute for the digital economy",
+    lede: "AceTek Education believes education should prepare learners for the future — not the past.",
+    metaTitle: "About Us — AceTek Education",
+    metaDescription:
+      "AceTek Education specialises in practical, career-focused training that combines technical knowledge, Artificial Intelligence and workplace experience.",
+  },
+  courses: {
+    eyebrow: "Courses",
+    title: "Programmes built for the jobs employers are hiring for",
+    lede: "Practical, industry-focused programmes combining classroom training, AI tools, real business projects and workplace learning.",
+    metaTitle: "Courses — AceTek Education",
+    metaDescription:
+      "AI-Assisted Web Development and AI-Assisted Digital Marketing — curriculum, who each programme suits, and how learning is delivered.",
+  },
+  whyAi: {
+    eyebrow: "Why Learn AI",
+    title: "Artificial Intelligence is changing how businesses operate",
+    lede: "Employers increasingly seek professionals who understand how to use AI responsibly and effectively.",
+    metaTitle: "Why Learn AI — AceTek Education",
+    metaDescription:
+      "How AI raises productivity, decision-making and creativity, the industries already using it, and why it future-proofs your career.",
+  },
+  traineeships: {
+    eyebrow: "Traineeships",
+    title: "From the classroom into the workplace",
+    lede: "Our traineeship programmes bridge the gap between education and employment.",
+    metaTitle: "Traineeships — AceTek Education",
+    metaDescription:
+      "Structured on-the-job learning that lets AceTek learners apply their skills in a real workplace environment.",
+  },
+  careers: {
+    eyebrow: "Career Opportunities",
+    title: "Career pathways after AceTek",
+    lede: "Technology companies, digital agencies, start-ups, SMEs, e-commerce businesses — and their own ventures.",
+    metaTitle: "Career Opportunities — AceTek Education",
+    metaDescription:
+      "Career pathways in technology, digital marketing, business and freelancing for AceTek Education graduates.",
+  },
+  enquire: {
+    eyebrow: "Contact Us",
+    title: "Talk to our team",
+    lede: "Whether you are interested in our programmes, traineeships or partnerships, our team is ready to assist.",
+    metaTitle: "Contact Us — AceTek Education",
+    metaDescription:
+      "Enquire about AceTek Education programmes, traineeships and partnerships. Email info@acetekedu.com or send us a message.",
+  },
+} as const;
+
+export const hero = {
+  eyebrow: "AI-Integrated Curriculum · Practical Training",
+  tagline: "Learn • Build • Experience • Succeed",
+  /**
+   * Preview cards in the hero's lower-right corner. Each `image` is optional —
+   * drop the file in public/ and it appears; until then the card shows the
+   * midnight-navy surface with its label, which is a valid state.
+   */
+  cards: [
+    {
+      title: "Web Development",
+      sub: "Build with AI-powered tools",
+      image: "/media/card-web.webp",
+    },
+    {
+      title: "Digital Marketing",
+      sub: "Campaigns that perform",
+      image: "/media/card-marketing.webp",
+    },
+    {
+      title: "Traineeships",
+      sub: "Real workplace experience",
+      image: "/media/card-traineeship.webp",
+    },
+  ],
+  /* Sample student briefs typed into the hero composer. */
+  briefs: [
+    "Build a responsive landing page for a local bakery — mobile-first, fast, and ready to rank.",
+    "Plan a 30-day social campaign for a new cafe, with AI-assisted content and SEO keywords.",
+    "Rebuild my portfolio site in WordPress and optimise it for search.",
+  ],
+  outputChips: [
+    { label: "Responsive Design", gold: false },
+    { label: "Prompt Engineering", gold: false },
+    { label: "AI Coding Tools", gold: true },
+    { label: "SEO", gold: false },
+    { label: "Website Deployment", gold: false },
+    { label: "Portfolio Piece", gold: true },
+  ],
+  assurances: [
+    "No prior experience needed",
+    "Project-based learning",
+    "Traineeship pathway",
+  ],
+} as const;
+
+/**
+ * Homepage hero slides. All copy is drawn from the content markdown — slide 1
+ * is the hero banner, 2 and 3 are the two programmes, 4 is traineeships.
+ * `accent` is the phrase set in gold within the headline.
+ */
+export const heroSlides: {
+  eyebrow: string;
+  titleBefore: string;
+  accent: string;
+  titleAfter: string;
+  lede: string;
+  ctaLabel: string;
+  ctaHref: string;
+  image: string;
+  /**
+   * Required, not optional: the thumbnails ARE the slide indicator, so every
+   * slide must have one or the control count stops matching the slide count.
+   */
+  thumb: { title: string; sub: string; image: string };
+}[] = [
+  {
+    eyebrow: "AI-Integrated Curriculum · Practical Training",
+    titleBefore: "Learn AI. Build ",
+    accent: "digital skills",
+    titleAfter: ". Transform your future.",
+    lede: "Master AI-Assisted Web Development and AI-Assisted Digital Marketing through practical, industry-focused training that prepares you for today's digital workplace.",
+    ctaLabel: "Explore programmes",
+    ctaHref: "/courses",
+    image: "/media/hero.webp",
+    thumb: {
+      title: "Overview",
+      sub: "Learn · Build · Experience",
+      image: "/media/hero.webp",
+    },
+  },
+  {
+    eyebrow: "Programme 01",
+    titleBefore: "Become a modern ",
+    accent: "web developer",
+    titleAfter: " with AI-powered skills.",
+    lede: "Design and build modern websites using AI-powered development tools — from HTML5 and responsive design through to prompt engineering and deployment.",
+    ctaLabel: "View programme",
+    ctaHref: "/courses/ai-assisted-web-development",
+    image: "/media/prog-web.webp",
+    thumb: {
+      title: "Web Development",
+      sub: "Build with AI-powered tools",
+      image: "/media/card-web.webp",
+    },
+  },
+  {
+    eyebrow: "Programme 02",
+    titleBefore: "Run smarter ",
+    accent: "campaigns",
+    titleAfter: " with AI.",
+    lede: "Learn how businesses use AI to create smarter and more effective marketing campaigns — SEO, content, automation and analytics, applied to real briefs.",
+    ctaLabel: "View programme",
+    ctaHref: "/courses/ai-assisted-digital-marketing",
+    image: "/media/prog-marketing.webp",
+    thumb: {
+      title: "Digital Marketing",
+      sub: "Campaigns that perform",
+      image: "/media/card-marketing.webp",
+    },
+  },
+  {
+    eyebrow: "Traineeships",
+    titleBefore: "Learn through real ",
+    accent: "workplace experience",
+    titleAfter: ".",
+    lede: "Our traineeship programmes bridge the gap between education and employment, letting you apply your skills in a workplace environment.",
+    ctaLabel: "How traineeships work",
+    ctaHref: "/traineeships",
+    image: "/media/traineeship-workplace.webp",
+    thumb: {
+      title: "Traineeships",
+      sub: "Real workplace experience",
+      image: "/media/card-traineeship.webp",
+    },
+  },
+];
+
+/** Learn → Build → Experience → Succeed is a genuine sequence, so it is numbered. */
+export const journey = [
+  {
+    n: "01",
+    title: "Learn",
+    desc: "Classroom training and practical workshops grounded in current industry practice.",
+  },
+  {
+    n: "02",
+    title: "Build",
+    desc: "Real business projects and case studies, produced with AI-powered tools.",
+  },
+  {
+    n: "03",
+    title: "Experience",
+    desc: "Structured workplace learning through our traineeship programmes.",
+  },
+  {
+    n: "04",
+    title: "Succeed",
+    desc: "Graduate with a professional portfolio that demonstrates real capability.",
+  },
+] as const;
+
+export const values: {
+  title: string;
+  desc: string;
+  icon: IconName;
+  wide?: boolean;
+}[] = [
+  {
+    title: "Innovation",
+    desc: "Embracing technology to enhance learning.",
+    icon: "spark",
+  },
+  {
+    title: "Excellence",
+    desc: "Quality education with high professional standards.",
+    icon: "star",
+  },
+  {
+    title: "Integrity",
+    desc: "Honesty, transparency and accountability.",
+    icon: "shield",
+  },
+  {
+    title: "Collaboration",
+    desc: "Strong partnerships with learners and industry.",
+    icon: "users",
+  },
+  {
+    title: "Lifelong Learning",
+    /* Trimmed to the source sentence: in a five-across row the appended vision
+       statement made this card several lines taller than its neighbours. */
+    desc: "Encouraging continuous personal and professional development.",
+    icon: "book",
+  },
+];
+
+export const whyChoose: {
+  title: string;
+  desc: string;
+  icon: IconName;
+  featured?: boolean;
+}[] = [
+  {
+    title: "AI-Integrated Learning",
+    desc: "Learn how AI enhances productivity, creativity and business innovation.",
+    icon: "chip",
+  },
+  {
+    title: "Practical Training",
+    desc: "Gain hands-on experience through real projects and industry-standard tools.",
+    icon: "wrench",
+  },
+  {
+    title: "Workplace Traineeships",
+    desc: "Apply your knowledge through structured on-the-job learning opportunities — the step that turns a course into a career.",
+    icon: "briefcase",
+    featured: true,
+  },
+  {
+    title: "Career-Oriented Programmes",
+    desc: "Develop job-ready skills aligned with current industry needs.",
+    icon: "checkCircle",
+  },
+  {
+    title: "Industry-Relevant Curriculum",
+    desc: "Courses are designed to reflect the latest trends and technologies.",
+    icon: "chart",
+  },
+  {
+    title: "Professional Portfolio",
+    desc: "Graduate with practical projects that demonstrate your capabilities to employers.",
+    icon: "doc",
+  },
+];
+
+export const programmes: {
+  kicker: string;
+  title: string;
+  desc: string;
+  slug: string;
+  icon: IconName;
+  variant: "web" | "mkt";
+  image: string;
+  /** Roles from the CAREER OPPORTUNITIES section that this programme feeds. */
+  careerRoles: string[];
+  learn: string[];
+  suitableFor: string[];
+}[] = [
+  {
+    kicker: "Programme 01",
+    title: "AI-Assisted Web Development",
+    desc: "Become a modern web developer equipped with AI-powered development skills — design and build modern websites using AI-powered development tools.",
+    slug: "ai-assisted-web-development",
+    icon: "code",
+    variant: "web",
+    image: "/media/prog-web.webp",
+    careerRoles: [
+      "Web Developer",
+      "Front-End Developer",
+      "Website Administrator",
+      "WordPress Developer",
+    ],
+    learn: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Responsive Web Design",
+      "User Interface Design",
+      "User Experience Principles",
+      "Website Deployment",
+      "WordPress Development",
+      "AI Coding Tools",
+      "Prompt Engineering",
+      "Website Optimisation",
+      "Portfolio Development",
+    ],
+    suitableFor: [
+      "Beginners",
+      "Career Switchers",
+      "Students",
+      "Entrepreneurs",
+      "Freelancers",
+    ],
+  },
+  {
+    kicker: "Programme 02",
+    title: "AI-Assisted Digital Marketing",
+    desc: "Learn how businesses use AI to create smarter and more effective marketing campaigns — and how to manage them for measurable performance.",
+    slug: "ai-assisted-digital-marketing",
+    icon: "send",
+    variant: "mkt",
+    image: "/media/prog-marketing.webp",
+    careerRoles: [
+      "Digital Marketing Executive",
+      "SEO Specialist",
+      "SEM Executive",
+      "Social Media Executive",
+      "Content Marketing Executive",
+      "Marketing Automation Executive",
+    ],
+    learn: [
+      "Digital Marketing Fundamentals",
+      "SEO",
+      "SEM",
+      "Social Media Marketing",
+      "Content Marketing",
+      "Email Marketing",
+      "Marketing Automation",
+      "AI Content Creation",
+      "Google Analytics",
+      "Campaign Optimisation",
+      "Marketing Strategy",
+    ],
+    suitableFor: [
+      "Marketing Professionals",
+      "Business Owners",
+      "Fresh Graduates",
+      "Sales Professionals",
+      "Entrepreneurs",
+    ],
+  },
+];
+
+/** From "Learning Approach" in the content markdown — names only, as given. */
+export const learningApproach: { title: string; icon: IconName }[] = [
+  { title: "Classroom Training", icon: "book" },
+  { title: "Practical Workshops", icon: "wrench" },
+  { title: "AI Tools", icon: "chip" },
+  { title: "Real Business Projects", icon: "briefcase" },
+  { title: "Industry Case Studies", icon: "doc" },
+  { title: "Workplace Learning", icon: "users" },
+];
+
+export const aiBenefits: { title: string; desc: string; icon: IconName }[] = [
+  {
+    title: "Increase Productivity",
+    desc: "Automate repetitive tasks and work more efficiently.",
+    icon: "bolt",
+  },
+  {
+    title: "Improve Decision-Making",
+    desc: "Use AI insights to support better business decisions.",
+    icon: "trend",
+  },
+  {
+    title: "Enhance Creativity",
+    desc: "Generate ideas, content and solutions faster.",
+    icon: "bulb",
+  },
+  {
+    title: "Future-Proof Your Career",
+    desc: "Stay competitive as AI becomes part of every industry.",
+    icon: "clock",
+  },
+];
+
+export const industries = [
+  "Marketing",
+  "Software Development",
+  "Healthcare",
+  "Finance",
+  "Retail",
+  "Hospitality",
+  "Logistics",
+  "Education",
+  "Manufacturing",
+  "Professional Services",
+] as const;
+
+/**
+ * The same ten industries as `industries`, paired with an icon so they can be
+ * read as a grid instead of scrolling past in a marquee. The markdown lists
+ * names only — no descriptions are invented for them.
+ */
+export const industriesDetailed: { name: string; icon: IconName }[] = [
+  { name: "Marketing", icon: "megaphone" },
+  { name: "Software Development", icon: "code" },
+  { name: "Healthcare", icon: "shield" },
+  { name: "Finance", icon: "trend" },
+  { name: "Retail", icon: "briefcase" },
+  { name: "Hospitality", icon: "star" },
+  { name: "Logistics", icon: "layers" },
+  { name: "Education", icon: "book" },
+  { name: "Manufacturing", icon: "wrench" },
+  { name: "Professional Services", icon: "users" },
+];
+
+/**
+ * Where AI appears explicitly in each curriculum. Only topics the markdown
+ * itself names as AI are listed — nothing is reclassified as "AI" to pad this.
+ */
+export const aiInProgrammes: {
+  slug: string;
+  title: string;
+  topics: string[];
+}[] = [
+  {
+    slug: "ai-assisted-web-development",
+    title: "AI-Assisted Web Development",
+    topics: ["AI Coding Tools", "Prompt Engineering"],
+  },
+  {
+    slug: "ai-assisted-digital-marketing",
+    title: "AI-Assisted Digital Marketing",
+    topics: ["AI Content Creation"],
+  },
+];
+
+/** Verbatim from the FAQ section of the content markdown. */
+export const aiFaq = {
+  q: "Will I learn to use AI?",
+  a: "Yes. AI is integrated into our curriculum to enhance learning and workplace productivity.",
+} as const;
+
+export const traineeshipGains = [
+  "Real-world confidence",
+  "Teamwork experience",
+  "Workplace communication",
+  "Professional ethics",
+  "Problem-solving skills",
+  "Industry best practices",
+  "Professional mentoring",
+  "Industry exposure",
+] as const;
+
+export const careerPaths: { group: string; icon: IconName; roles: string[] }[] =
+  [
+    {
+      group: "Technology",
+      icon: "monitor",
+      roles: [
+        "Web Developer",
+        "Front-End Developer",
+        "Website Administrator",
+        "WordPress Developer",
+      ],
+    },
+    {
+      group: "Digital Marketing",
+      icon: "megaphone",
+      roles: [
+        "Digital Marketing Executive",
+        "SEO Specialist",
+        "SEM Executive",
+        "Social Media Executive",
+        "Content Marketing Executive",
+        "Marketing Automation Executive",
+      ],
+    },
+    {
+      group: "Business",
+      icon: "briefcase",
+      roles: [
+        "Digital Business Executive",
+        "E-Commerce Executive",
+        "Digital Transformation Assistant",
+        "Customer Experience Executive",
+      ],
+    },
+    {
+      group: "Freelancing",
+      icon: "user",
+      roles: [
+        "Website Development",
+        "SEO Services",
+        "Social Media Management",
+        "Digital Marketing Consultancy",
+        "AI Content Creation",
+        "Website Maintenance",
+      ],
+    },
+  ];
+
+export const studentProjects: { title: string; image: string }[] = [
+  { title: "Business Websites", image: "/media/project-1.svg" },
+  { title: "Portfolio Websites", image: "/media/project-2.svg" },
+  { title: "Landing Pages", image: "/media/project-3.svg" },
+  { title: "E-Commerce Websites", image: "/media/project-4.svg" },
+  { title: "SEO Projects", image: "/media/project-5.svg" },
+  { title: "Digital Marketing Campaigns", image: "/media/project-6.svg" },
+  { title: "AI Content Strategies", image: "/media/project-7.svg" },
+  { title: "Social Media Campaigns", image: "/media/project-8.svg" },
+];
+
+/**
+ * Student work showcase. Every `skills` entry is taken verbatim from the
+ * programme curricula above. The `brief` lines are PLACEHOLDER copy — replace
+ * them with real project briefs. Deliberately no outcome metrics: invented
+ * figures would read as genuine results claims.
+ */
+export const studentWork: {
+  image: string;
+  title: string;
+  programme: string;
+  brief: string;
+  skills: string[];
+}[] = [
+  {
+    image: "/media/work-1.webp",
+    title: "Bakery landing page",
+    programme: "Web Development",
+    brief:
+      "A mobile-first single page for a local bakery, built and deployed in class.",
+    skills: ["Responsive Web Design", "AI Coding Tools", "Website Deployment"],
+  },
+  {
+    image: "/media/work-2.webp",
+    title: "Personal portfolio site",
+    programme: "Web Development",
+    brief:
+      "A personal site students use to present their own completed work to employers.",
+    skills: [
+      "User Interface Design",
+      "User Experience Principles",
+      "Portfolio Development",
+    ],
+  },
+  {
+    image: "/media/work-3.webp",
+    title: "E-commerce storefront",
+    programme: "Web Development",
+    brief: "A product catalogue and checkout flow assembled on WordPress.",
+    skills: ["WordPress Development", "Website Optimisation", "HTML5"],
+  },
+  {
+    image: "/media/work-4.webp",
+    title: "Local SEO project",
+    programme: "Digital Marketing",
+    brief: "Keyword research and on-page work for a small local business.",
+    skills: ["SEO", "Google Analytics", "Campaign Optimisation"],
+  },
+  {
+    image: "/media/work-5.svg",
+    title: "Social media campaign",
+    programme: "Digital Marketing",
+    brief:
+      "A month-long content calendar produced with AI-assisted copy and imagery.",
+    skills: [
+      "Social Media Marketing",
+      "AI Content Creation",
+      "Content Marketing",
+    ],
+  },
+  {
+    image: "/media/work-6.svg",
+    title: "Email automation flow",
+    programme: "Digital Marketing",
+    brief: "A welcome sequence with segmentation and scheduled follow-ups.",
+    skills: ["Email Marketing", "Marketing Automation", "Marketing Strategy"],
+  },
+];
+
+/** Campus film. Drop an MP4 at public/media/campus-film.mp4 to enable playback. */
+export const film = {
+  poster: "/media/film-poster.webp",
+  src: "/media/campus-film.mp4",
+  title: "Inside AceTek Education",
+  caption:
+    "A short walkthrough of our classrooms, workshops and traineeship partners.",
+} as const;
+
+/** Section imagery. */
+export const sectionImages = {
+  about: {
+    src: "/media/about-campus.webp",
+    alt: "AceTek Education campus and classrooms",
+  },
+  traineeship: {
+    src: "/media/traineeship-workplace.webp",
+    alt: "Trainee applying skills in a workplace environment",
+  },
+} as const;
+
+/**
+ * The FAQ has no page of its own — each question is tagged with the routes it
+ * actually answers, and those pages render the matching subset in place.
+ */
+export type FaqTopic =
+  | "courses"
+  | "whyAi"
+  | "traineeships"
+  | "careers"
+  | "enquire";
+
+export type FaqItem = {
+  q: string;
+  a: string;
+  topics: readonly FaqTopic[];
+};
+
+export const faqs = [
+  {
+    q: "Do I need prior experience?",
+    a: "No. Many of our programmes are suitable for beginners.",
+    topics: ["courses", "enquire"],
+  },
+  {
+    q: "Will I learn to use AI?",
+    a: "Yes. AI is integrated into our curriculum to enhance learning and workplace productivity.",
+    topics: ["courses", "whyAi", "enquire"],
+  },
+  {
+    q: "Are the programmes practical?",
+    a: "Yes. Learning includes workshops, projects and practical assignments.",
+    topics: ["courses", "whyAi"],
+  },
+  {
+    q: "Will I build a portfolio?",
+    a: "Yes. Students complete projects that showcase their practical skills.",
+    topics: ["courses", "careers"],
+  },
+  {
+    q: "Are traineeships available?",
+    a: "Selected programmes include traineeship opportunities, subject to placement availability and programme requirements.",
+    topics: ["courses", "traineeships", "enquire"],
+  },
+  {
+    q: "What careers can I pursue?",
+    a: "Graduates may work in web development, digital marketing, e-commerce, digital business, or freelance consulting.",
+    topics: ["traineeships", "careers"],
+  },
+] as const satisfies readonly FaqItem[];
+
+/** Questions relevant to one page, in the order they are authored above. */
+export function faqsFor(topic: FaqTopic): readonly FaqItem[] {
+  return faqs.filter((item) =>
+    (item.topics as readonly FaqTopic[]).includes(topic),
+  );
+}
+
+export const programmeOptions = [
+  "AI-Assisted Web Development",
+  "AI-Assisted Digital Marketing",
+  "Traineeship opportunities",
+  "Corporate / partnership enquiry",
+] as const;
+
+export const contact = {
+  website: "www.acetekedu.com",
+  websiteHref: "http://www.acetekedu.com",
+  email: "info@acetekedu.com",
+  /* Placeholder retained from the content document. */
+  phone: "+65 XXXX XXXX",
+} as const;
