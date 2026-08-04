@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Local SEO project placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B1E4D"/><stop offset="100%" stop-color="#0F1029"/></linearGradient>
+    <radialGradient id="glow" cx="72%" cy="24%" r="60%"><stop offset="0%" stop-color="#FCB040" stop-opacity=".22"/><stop offset="100%" stop-color="#0F1029" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#DFE7D6" stroke-opacity=".07" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/><rect width="800" height="600" fill="url(#grid)"/><rect width="800" height="600" fill="url(#glow)"/>
+  <rect x="56" y="237" width="13" height="106" rx="3" fill="#FCB040"/>
+  <text x="92" y="300" fill="#ffffff" font-family="Inter,Segoe UI,sans-serif" font-size="33" font-weight="600">Local SEO project</text>
+  <text x="92" y="345" fill="#DFE7D6" fill-opacity=".72" font-family="ui-monospace,Consolas,monospace" font-size="16" letter-spacing="1.5">STUDENT WORK &#183; 800&#215;600</text>
+</svg>

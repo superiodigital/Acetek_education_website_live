@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="Hero background placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B1E4D"/><stop offset="100%" stop-color="#0F1029"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="24%" r="60%">
+      <stop offset="0%" stop-color="#FCB040" stop-opacity=".22"/><stop offset="100%" stop-color="#0F1029" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#E7E8F5" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#g)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <rect x="115" y="428" width="25" height="201" rx="3" fill="#FCB040"/>
+  <text x="180" y="540" fill="#ffffff" font-family="Inter,Segoe UI,sans-serif" font-size="59" font-weight="600">Hero background</text>
+  <text x="180" y="620" fill="#E7E8F5" fill-opacity=".72" font-family="ui-monospace,Consolas,monospace" font-size="29" letter-spacing="1.5">PLACEHOLDER &#183; 1920&#215;1080</text>
+</svg>
