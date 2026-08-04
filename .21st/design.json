@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "project": {
+    "name": "acetek-education",
+    "productType": null,
+    "stack": [
+      "nextjs",
+      "react"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "app/globals.css"
+    ],
+    "components": [],
+    "assets": [],
+    "instructions": [
+      "AGENTS.md",
+      "CLAUDE.md"
+    ]
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "--color-primary-50": {
+        "value": "#eeeffa",
+        "source": "app/globals.css"
+      },
+      "--color-primary-100": {
+        "value": "#e7e8f5",
+        "source": "app/globals.css"
+      },
+      "--color-primary-200": {
+        "value": "#c7caea",
+        "source": "app/globals.css"
+      },
+      "--color-primary-300": {
+        "value": "#fcb040",
+        "source": "app/globals.css"
+      },
+      "--color-primary-400": {
+        "value": "#f0983a",
+        "source": "app/globals.css"
+      },
+      "--color-primary-500": {
+        "value": "#2c317a",
+        "source": "app/globals.css"
+      },
+      "--color-primary-600": {
+        "value": "#21245e",
+        "source": "app/globals.css"
+      },
+      "--color-primary-700": {
+        "value": "#1b1e4d",
+        "source": "app/globals.css"
+      },
+      "--color-primary-800": {
+        "value": "#15173b",
+        "source": "app/globals.css"
+      },
+      "--color-primary-900": {
+        "value": "#0f1029",
+        "source": "app/globals.css"
+      },
+      "--color-neutral-0": {
+        "value": "#ffffff",
+        "source": "app/globals.css"
+      },
+      "--color-neutral-50": {
+        "value": "#f6f7f9",
+        "source": "app/globals.css"
+      },
+      "--color-neutral-100": {
+        "value": "#eef0f3",
+        "source": "app/globals.css"
+      },
+      "--color-neutral-200": {
+        "value": "#e4e7eb",
+        "source": "app/globals.css"
+      },
+      "--color-neutral-300": {
+        "value": "#d5dae0",
+        "source": "app/globals.css"
+      },
+      "--color-neutral-400": {
+        "value": "#a8b0bb",
+        "source": "app/globals.css"
+      },
+      "--color-neutral-500": {
+        "value": "#8b95a1",
+        "source": "app/globals.css"
+      },
+      "--color-neutral-600": {
+        "value": "#5f6b7a",
+        "source": "app/globals.css"
+      },
+      "--color-neutral-700": {
+        "value": "#434c59",
+        "source": "app/globals.css"
+      },
+      "--color-neutral-800": {
+        "value": "#2a303a",
+        "source": "app/globals.css"
+      },
+      "--color-neutral-900": {
+        "value": "#14171c",
+        "source": "app/globals.css"
+      },
+      "--color-tint-blue": {
+        "value": "#dcedf7",
+        "source": "app/globals.css"
+      },
+      "--color-tint-mint": {
+        "value": "#dff2ea",
+        "source": "app/globals.css"
+      },
+      "--color-tint-sage": {
+        "value": "#dfe7d6",
+        "source": "app/globals.css"
+      },
+      "--color-tint-lavender": {
+        "value": "#e7e8f5",
+        "source": "app/globals.css"
+      },
+      "--border-hairline": {
+        "value": "1px solid var(--color-neutral-200)",
+        "source": "app/globals.css"
+      }
+    },
+    "typography": {},
+    "spacing": {},
+    "radius": {
+      "--radius-sm": {
+        "value": "8px",
+        "source": "app/globals.css"
+      },
+      "--radius-md": {
+        "value": "12px",
+        "source": "app/globals.css"
+      },
+      "--radius-lg": {
+        "value": "16px",
+        "source": "app/globals.css"
+      },
+      "--radius-xl": {
+        "value": "24px",
+        "source": "app/globals.css"
+      },
+      "--radius-pill": {
+        "value": "999px",
+        "source": "app/globals.css"
+      }
+    },
+    "shadows": {
+      "--shadow-card": {
+        "value": "0 1px 2px rgba(20, 23, 28, 0.04)",
+        "source": "app/globals.css"
+      },
+      "--shadow-float": {
+        "value": "0 8px 24px rgba(20, 23, 28, 0.1)",
+        "source": "app/globals.css"
+      },
+      "--shadow-pop": {
+        "value": "0 16px 40px rgba(20, 23, 28, 0.14)",
+        "source": "app/globals.css"
+      }
+    },
+    "motion": {
+      "--ease": {
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "source": "app/globals.css"
+      }
+    },
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "date": "2026-07-31",
+      "topic": "Media assets (images + video)",
+      "decision": "Built media on the project's own CSS-variable primitives instead of installing a 21st gallery component.",
+      "rationale": "All 21st search results were shadcn/Tailwind based; this project has neither, so installing one would introduce a parallel design system alongside the existing token layer in app/globals.css.",
+      "artifacts": [
+        "app/components/Media.tsx",
+        ".media/.film/.gallery rules in app/globals.css",
+        "public/media/*.svg placeholders"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "design.colorMode:light",
+      "source": "app/globals.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "app/globals.css"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "CLAUDE.md"
+    },
+    {
+      "fact": "project.stack:nextjs",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-07-31T05:34:12.480Z"
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15173b" />
+      <stop offset="100%" stop-color="#1b1e4d" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcb040" />
+      <stop offset="100%" stop-color="#d98e26" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2c317a" />
+      <stop offset="100%" stop-color="#3b429f" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+  
+    <rect width="1200" height="600" fill="url(#bgGrad)" />
+    <rect x="40" y="40" width="1120" height="520" rx="16" fill="none" stroke="#2e336b" stroke-width="2" />
+    <circle cx="600" cy="240" r="140" fill="none" stroke="#fcb040" stroke-width="3" opacity="0.8" />
+    <text x="600" y="260" font-family="sans-serif" font-size="72" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="4">2026</text>
+    <rect x="450" y="340" width="300" height="44" rx="22" fill="#fcb040" />
+    <text x="600" y="368" font-family="sans-serif" font-size="16" font-weight="bold" fill="#15173b" text-anchor="middle">INDIA CAMPUS LAUNCH</text>
+  
+</svg>
