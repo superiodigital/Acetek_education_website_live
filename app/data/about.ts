@@ -32,32 +32,32 @@ export const timeline: {
     year: "2008",
     title: "Born as Cerealtech (CSBT)",
     copy: "A corporate training house for baking-supplies manufacturers across the region — refining industrial processes for higher yield and consistent quality. That discipline shaped us.",
-    image: "/about/timeline-2008.svg",
+    image: "/media/about/timeline-2008.svg",
   },
   {
     year: "2020",
     title: "New home, new name",
     copy: "New management moved the school to Bukit Merah Central and widened the offering. With the move came a new name: AceTek Education — a nod to the technology underpinning our work.",
-    image: "/about/timeline-2020.svg",
+    image: "/media/about/timeline-2020.svg",
   },
   {
     year: "2024",
     title: "EduTrust Provisional + first international cohort",
     copy: "Our Singapore campus earns Provisional certification and welcomes its first international cohort.",
-    image: "/about/timeline-2024.svg",
+    image: "/media/about/timeline-2024.svg",
   },
   {
     year: "2025",
     title: "4-year EduTrust certification",
     copy: "AceTek College Singapore earns the strongest quality-assurance signal in Singapore's private education sector — the standard AceTek Education now carries to India.",
-    image: "/about/timeline-2025.svg",
+    image: "/media/about/timeline-2025.svg",
     emphasis: "brand",
   },
   {
     year: "2026",
     title: "AceTek Education opens in India",
     copy: "Our India campus begins running the full 45-programme curriculum — from short courses to postgraduate diplomas — the same standard as our Singapore campus.",
-    image: "/about/timeline-today.svg",
+    image: "/media/about/timeline-today.svg",
     emphasis: "ink",
   },
 ];
@@ -95,7 +95,7 @@ export const aceValues = [
 
 export const welcome = {
   eyebrow: "Welcome message",
-  image: "/about/md-portrait.svg",
+  image: "/media/about/md-portrait.svg",
   quote:
     "Whether you're just starting out or advancing a career already underway, you'll find what you need here to make a confident decision.",
   paragraphs: [
@@ -111,11 +111,11 @@ export const facilities = {
   title: "Where you'll learn.",
   lede: "Two campuses built for hands-on training — production kitchens and pastry stations, digital-marketing labs, and hospitality service spaces, all a short walk from an MRT.",
   images: [
-    { src: "/about/facility-1.svg", alt: "Production kitchen" },
-    { src: "/about/facility-2.svg", alt: "Pastry station" },
-    { src: "/about/facility-3.svg", alt: "Digital marketing lab" },
-    { src: "/about/facility-4.svg", alt: "Hospitality service space" },
-    { src: "/about/facility-5.svg", alt: "Classroom" },
+    { src: "/media/about/facility-1.svg", alt: "Production kitchen" },
+    { src: "/media/about/facility-2.svg", alt: "Pastry station" },
+    { src: "/media/about/facility-3.svg", alt: "Digital marketing lab" },
+    { src: "/media/about/facility-4.svg", alt: "Hospitality service space" },
+    { src: "/media/about/facility-5.svg", alt: "Classroom" },
   ],
   campusName: "AceTek Education — India campus",
   campusDetail:
@@ -138,66 +138,66 @@ export const teamGroups: Record<
     {
       name: "Sudeep Sreedharan",
       role: "Managing Director",
-      image: "/about/team-sudeep.svg",
+      image: "/media/about/team-sudeep.svg",
     },
     {
       name: "Azmi Danial",
       role: "Head, Quality Assurance",
-      image: "/about/team-azmi.svg",
+      image: "/media/about/team-azmi.svg",
     },
     {
       name: "Joyce Soh",
       role: "Head, Operations",
-      image: "/about/team-joyce.svg",
+      image: "/media/about/team-joyce.svg",
     },
     {
       name: "Yoga Prabhu Sukumar",
       role: "Head, Academic",
-      image: "/about/team-yoga.svg",
+      image: "/media/about/team-yoga.svg",
     },
   ],
   academic: [
     {
       name: "Seow Thiam Beng",
       role: "Chairman, Academic Board",
-      image: "/about/team-seow.svg",
+      image: "/media/about/team-seow.svg",
     },
     {
       name: "Azmi Danial",
       role: "Academic Board",
-      image: "/about/team-azmi.svg",
+      image: "/media/about/team-azmi.svg",
     },
     {
       name: "Yoga Prabhu Sukumar",
       role: "Academic Board",
-      image: "/about/team-yoga.svg",
+      image: "/media/about/team-yoga.svg",
     },
     {
       name: "Pushpanathan Veerasamy",
       role: "Academic Board",
-      image: "/about/team-pushpa.svg",
+      image: "/media/about/team-pushpa.svg",
     },
   ],
   exam: [
     {
       name: "Azmi Danial",
       role: "Chairman, Examination Board",
-      image: "/about/team-azmi.svg",
+      image: "/media/about/team-azmi.svg",
     },
     {
       name: "Seow Thiam Beng",
       role: "Examination Board",
-      image: "/about/team-seow.svg",
+      image: "/media/about/team-seow.svg",
     },
     {
       name: "Yoga Prabhu Sukumar",
       role: "Examination Board",
-      image: "/about/team-yoga.svg",
+      image: "/media/about/team-yoga.svg",
     },
     {
       name: "Pushpanathan Veerasamy",
       role: "Examination Board",
-      image: "/about/team-pushpa.svg",
+      image: "/media/about/team-pushpa.svg",
     },
   ],
 };
@@ -235,5 +235,5 @@ export const overseas = {
   ctaLabel: "Visit our Singapore campus site",
   /* No destination was supplied — points at the enquiry route until one is. */
   ctaHref: "/enquire",
-  image: "/about/overseas-centre.svg",
+  image: "/media/about/overseas-centre.svg",
 };

@@ -36,7 +36,7 @@ export function Nav() {
     <>
       <header className={`nav${scrolled ? ' is-scrolled' : ''}`}>
         <Link className="nav__logo" href={routes.home} aria-label="AceTek Education — home">
-          <Image src="/acetek-logo.png" alt="AceTek Education" width={200} height={70} priority />
+          <Image src="/brand/logo.png" alt="AceTek Education" width={478} height={44} priority />
         </Link>
 
         <nav className="nav__links" aria-label="Main">
@@ -68,7 +68,7 @@ export function Nav() {
       {menuOpen && (
         <div className="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="mobileMenu__top">
-            <Image src="/acetek-logo.png" alt="AceTek Education" width={170} height={60} />
+            <Image src="/brand/logo.png" alt="AceTek Education" width={412} height={38} />
             <button
               className="mobileMenu__close"
               aria-label="Close menu"

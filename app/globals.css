@@ -512,13 +512,15 @@ h3,
   height: 62px;
   box-shadow: 0 10px 34px rgba(11, 12, 14, 0.09);
 }
+/* The artwork is trimmed to the letterforms, so these heights are the
+   wordmark's true cap height — not a box with padding baked in. */
 .nav__logo img {
-  height: 34px;
+  height: 22px;
   width: auto;
   transition: height 0.3s var(--ease);
 }
 .nav.is-scrolled .nav__logo img {
-  height: 28px;
+  height: 18px;
 }
 .nav__links {
   display: flex;
@@ -602,6 +604,10 @@ h3,
   justify-content: space-between;
   margin-bottom: 32px;
 }
+.mobileMenu__top img {
+  height: 52px;
+  width: auto;
+}
 .mobileMenu__close {
   width: 42px;
   height: 42px;
@@ -667,7 +673,7 @@ h3,
   background-repeat: no-repeat;
 }
 
-/* No separate dot control — .hero__cards is the indicator. */
+/* No separate dot control — .hTabs is the indicator. */
 .hero__inner {
   position: relative;
   width: 100%;
@@ -926,106 +932,120 @@ h3,
   background: var(--color-primary-300);
 }
 
-/* Programme preview cards tucked into the hero's lower-right corner. */
 /**
- * Scales to any slide count:
- *   – capped width so the row can never run into the copy column;
- *   – cards flex down to a 96px floor, so 4, 5 or 6 simply get narrower;
- *   – past that the row scrolls instead of overflowing or wrapping.
+ * Slide selector: a rule per slide, numbered, spanning the hero's lower edge.
+ *
+ * Replaces the photo thumbnails. Those put white type over four different
+ * photographs, so legibility depended on how bright each image happened to be
+ * and needed an ever-heavier scrim to hold. Type on the hero's own scrim has no
+ * such dependency, and the rule doubles as a progress bar for the autoplay.
+ *
+ * Scales to any slide count: the tabs share the row evenly, so 4, 5 or 6 simply
+ * get narrower — no overflow, no scrolling, no min-width floor to tune.
  */
-.hero__cards {
+.hTabs {
   position: absolute;
+  left: var(--pad-x);
   right: var(--pad-x);
-  bottom: 40px;
+  bottom: 34px;
   display: flex;
-  gap: 14px;
+  gap: 28px;
   z-index: 2;
-  /* Explicit width, not max-width: the row is absolutely positioned, so with
-     max-width it shrink-to-fits and the browser sizes flex items from their
-     96px floor rather than their 186px basis — every card came out 96px.
-     A definite width gives them real space to shrink within. */
-  width: min(58%, 820px);
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  padding-bottom: 2px;
+  /* Right-hand portion only, so the row never runs under the copy column. */
+  margin-left: auto;
+  width: min(52%, 620px);
 }
-/**
- * Right-aligns the row via an auto margin rather than justify-content:flex-end.
- * With flex-end, once the cards overflow they spill past the START edge, where
- * scrolling cannot reach them — the row reported scrollWidth === clientWidth
- * while 12 cards were genuinely overflowing. An auto margin right-aligns while
- * leaving overflow scrollable in the normal direction.
- */
-.hero__cards > .hcard:first-child {
-  margin-inline-start: auto;
-}
-
-/* These are <button>s now — they select a slide — so they need the usual
-   button resets on top of the card styling. */
-.hcard {
-  position: relative;
-  display: block;
-  padding: 0;
+.hTab {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 0 0;
+  background: none;
+  border: 0;
   text-align: left;
   font: inherit;
-  /**
-   * Basis is the *preferred* size and the cards shrink from it — not `1 1 0`,
-   * which would give them nothing to grow from: .hero__cards is absolutely
-   * positioned, so it shrink-to-fits its content and every card collapsed to
-   * min-width. Extra slides now squeeze the row down to a 96px floor first,
-   * and only then does it scroll.
-   */
-  flex: 0 1 186px;
-  min-width: 96px;
-  height: 106px;
-  scroll-snap-align: end;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background-color: var(--color-primary-700);
-  background-size: cover;
-  background-position: center;
-  transition:
-    transform 0.3s var(--ease),
-    border-color 0.3s var(--ease),
-    box-shadow 0.3s var(--ease);
+  cursor: pointer;
 }
-.hcard:focus-visible {
+.hTab:focus-visible {
   outline: 3px solid var(--color-primary-300);
-  outline-offset: 3px;
+  outline-offset: 4px;
+  border-radius: 2px;
 }
-.hcard::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(15, 16, 41, 0.1) 24%, rgba(15, 16, 41, 0.9) 100%);
-}
-.hcard__label {
+.hTab__rule {
   display: block;
-  position: absolute;
-  z-index: 1;
-  left: 14px;
-  right: 14px;
-  bottom: 11px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
 }
-.hcard b {
+/* The active track is tinted, not just the fill. Autoplay pauses on hover and
+   on focus — including the focus a click leaves behind — so the fill can sit at
+   zero indefinitely, and with a plain grey track the active tab would then look
+   identical to the rest. The tint carries the active state on its own. */
+.hTab--active .hTab__rule {
+  background: rgba(252, 176, 64, 0.34);
+}
+.hTab__rule i {
   display: block;
-  color: #fff;
-  font-size: 13.5px;
+  width: 0;
+  height: 100%;
+  background: var(--color-primary-300);
+}
+/* Duration comes from the component so it cannot drift from the JS timer. */
+.hTab--active .hTab__rule i {
+  animation: hTabFill var(--autoplay, 7000ms) linear forwards;
+}
+.hTabs.is-paused .hTab--active .hTab__rule i {
+  animation-play-state: paused;
+}
+@keyframes hTabFill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.hTab__num {
+  display: block;
+  margin-top: 10px;
+  font-size: 10px;
   font-weight: 600;
-  line-height: 1.25;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s var(--ease);
 }
-.hcard small {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 11.5px;
-  line-height: 1.3;
+.hTab__title {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.62);
+  transition: color 0.3s var(--ease);
+  /* One line: the row is evenly divided, so a wrap on one tab would shift the
+     baseline of every other. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.hcard:hover,
-.hcard--active {
-  transform: translateY(-6px);
-  border-color: var(--color-primary-300);
-  box-shadow: var(--shadow-pop);
+.hTab:hover .hTab__title,
+.hTab--active .hTab__title {
+  color: #fff;
+}
+.hTab:hover .hTab__num,
+.hTab--active .hTab__num {
+  color: var(--color-primary-300);
+}
+.hTab:hover .hTab__rule {
+  background: rgba(255, 255, 255, 0.5);
+}
+/* Without autoplay the fill would sit permanently at zero and read as a
+   stalled bar, so the active rule is simply shown full. */
+@media (prefers-reduced-motion: reduce) {
+  .hTab--active .hTab__rule i {
+    animation: none;
+    width: 100%;
+  }
 }
 
 /* Prompt composer — the hero's thesis object */
@@ -2742,36 +2762,11 @@ h3,
   color: #fff;
   padding: 64px var(--pad-x) 32px;
 }
-.wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: -0.01em;
-}
-.wordmark span {
-  position: relative;
-  z-index: 1;
-}
-.wordmark .t::after {
-  content: '';
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  top: 0.1em;
-  height: 0.32em;
-  background: var(--color-primary-300);
-  z-index: -1;
-}
-.footer__badge {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 5px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--color-primary-500);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+/* Reversed lockup on the navy footer. The artwork carries its own
+   "EDUCATION" badge, so no separate type treatment is needed. */
+.footer__logo {
+  height: 28px;
+  width: auto;
 }
 .footer__grid {
   display: grid;
@@ -2827,44 +2822,25 @@ h3,
    * the only slide control, so hiding them would leave no way to navigate.
    * Same buttons, same count, smaller presentation.
    */
-  .hero__cards {
-    left: var(--pad-x);
-    right: auto;
-    bottom: 34px;
-    gap: 8px;
+  /* Same buttons, same count — the labels go and the rules stay, so the tabs
+     become a plain progress indicator with no separate markup to drift. */
+  .hTabs {
+    margin-left: 0;
     width: auto;
     max-width: calc(100% - var(--pad-x) * 2);
-    overflow: visible;
+    gap: 8px;
   }
-  /* Bars are left-aligned on small screens. */
-  .hero__cards > .hcard:first-child {
-    margin-inline-start: 0;
+  .hTab {
+    flex: 0 1 44px;
+    padding-top: 0;
   }
-  .hcard {
-    flex: 0 0 28px;
-    min-width: 0;
-    max-width: none;
-    height: 4px;
-    border: 0;
-    border-radius: var(--radius-pill);
-    box-shadow: none;
-    /* Beats the inline background-image set per card in Hero.tsx. */
-    background-image: none !important;
-    background-color: rgba(255, 255, 255, 0.32);
-  }
-  .hcard::after,
-  .hcard__label {
+  .hTab__num,
+  .hTab__title {
     display: none;
   }
-  .hcard:hover,
-  .hcard--active {
-    transform: none;
-    box-shadow: none;
-  }
-  .hcard--active {
-    flex-basis: 44px;
-    background-color: var(--color-primary-300);
-    border-color: transparent;
+  .hTab__rule {
+    height: 4px;
+    border-radius: var(--radius-pill);
   }
   .bandSplit {
     grid-template-columns: 1fr;
@@ -2894,6 +2870,15 @@ h3,
   }
   .nav__burger {
     display: flex;
+  }
+  /* The lockup is ~11:1, so cap it here or it crowds the burger on narrow
+     phones — and runs past the footer column edge near 320px. */
+  .nav__logo img,
+  .nav.is-scrolled .nav__logo img {
+    height: 19px;
+  }
+  .footer__logo {
+    height: 23px;
   }
   .split,
   .progGrid,
