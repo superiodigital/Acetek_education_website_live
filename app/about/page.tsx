@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   AboutIntro,
+  AboutUs,
   Certifications,
   Facilities,
   OverseasCentre,
@@ -29,6 +30,7 @@ export default function AboutPage() {
   return (
     <>
       <AboutIntro />
+      <AboutUs />
       <Story />
       <VisionMission />
       <WelcomeMessage />

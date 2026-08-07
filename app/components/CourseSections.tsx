@@ -168,7 +168,7 @@ export function CourseDetail({ course }: { course: Course }) {
             </p>
 
             <div style={{ marginTop: 28 }} data-reveal>
-              <div className="prog__sub">Suitable for</div>
+              <div className="prog__sub">Suitable For</div>
               <ul className="checklist checklist--single">
                 {course.suitableFor.map((who) => (
                   <li key={who}>
@@ -214,7 +214,7 @@ export function CourseDetail({ course }: { course: Course }) {
             Curriculum
           </div>
           <h2 data-reveal style={delay(80)}>
-            What you will learn
+            What You Will Learn
           </h2>
           <p className="lede" data-reveal style={delay(140)}>
             {course.learn.length} topics covered across the programme.

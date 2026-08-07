@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
 import { Faq } from '../components/Faq';
-import { Careers, FinalCta, PageHero, Projects } from '../components/sections';
+import {
+  Careers,
+  FinalCta,
+  PageHero,
+  Projects,
+  SuccessStories,
+} from '../components/sections';
 import { faqsFor, pages } from '../data/content';
 
 export const metadata: Metadata = {
@@ -16,6 +22,7 @@ export default function CareersPage() {
       <PageHero title={title} lede={lede} />
       <Careers />
       <Projects />
+      <SuccessStories />
       <Faq
         items={faqsFor('careers')}
         title="Questions about where this leads"

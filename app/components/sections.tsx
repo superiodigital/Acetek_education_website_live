@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import {
   aiBenefits,
   careerPaths,
+  careersCopy,
   contact,
   film,
   studentWork,
@@ -12,6 +14,9 @@ import {
   routes,
   sectionImages,
   studentProjects,
+  studentProjectsCopy,
+  successStories,
+  traineeshipBenefits,
   traineeshipGains,
   values,
   whyChoose,
@@ -286,9 +291,11 @@ export function Programmes() {
               </div>
             </div>
 
-            <p className="prog__desc">{programme.desc}</p>
+            {/* HOME uses the shorter "Our Programmes" line; the COURSES page
+                renders `desc`, which is the source's own heading line. */}
+            <p className="prog__desc">{programme.blurb}</p>
 
-            <div className="prog__sub">What you will learn</div>
+            <div className="prog__sub">What You Will Learn</div>
             <div className="chips chips--light">
               {programme.learn.map((topic) => (
                 <span className="chip" key={topic}>
@@ -419,9 +426,22 @@ export function Traineeships() {
             data-reveal
             style={{ ...delay(200), marginTop: 16 }}
           >
-            Participants gain practical exposure while developing the
-            professional competencies employers value most.
+            Participants gain practical exposure while developing professional
+            competencies valued by employers.
           </p>
+
+          <div className="prog__sub" style={{ marginTop: 28 }} data-reveal>
+            Benefits
+          </div>
+          <ul className="checklist" data-reveal style={delay(60)}>
+            {traineeshipBenefits.map((benefit) => (
+              <li key={benefit}>
+                <Icon name="check" size={15} strokeWidth={3} />
+                {benefit}
+              </li>
+            ))}
+          </ul>
+
           <div style={{ marginTop: 30 }} data-reveal>
             <Link className="btn btn--primary" href={routes.enquire}>
               Ask about traineeships
@@ -472,12 +492,10 @@ export function Careers() {
           Career Opportunities
         </div>
         <h2 data-reveal style={delay(80)}>
-          Where our graduates go
+          Career Pathways
         </h2>
         <p className="lede" data-reveal style={delay(140)}>
-          Graduates work in technology companies, digital agencies, start-ups,
-          SMEs, large organisations and e-commerce businesses — others launch
-          their own digital ventures.
+          {careersCopy.pathways}
         </p>
       </div>
 
@@ -497,6 +515,13 @@ export function Careers() {
               </span>
               <b>{path.group}</b>
             </div>
+            {/* Freelancing is its own section in the source, with a lead-in the
+                other three groups do not have. */}
+            {path.group === "Freelancing" && (
+              <p className="muted" style={{ marginBottom: 10 }}>
+                {careersCopy.freelancing}
+              </p>
+            )}
             <ul>
               {path.roles.map((role) => (
                 <li key={role}>{role}</li>
@@ -504,6 +529,55 @@ export function Careers() {
             </ul>
           </div>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------
+   SUCCESS STORIES. No testimonials are shown because the source
+   document supplies none — inventing quotes would be fabricated proof.
+   --------------------------------------------------------------- */
+export function SuccessStories() {
+  return (
+    <section id="success" style={{ borderTop: "var(--border-hairline)" }}>
+      <div className="sectionHead">
+        <div className="eyebrow" data-reveal>
+          <span className="dot" />
+          Success Stories
+        </div>
+        <h2 data-reveal style={delay(80)}>
+          {successStories.title}
+        </h2>
+        <p className="lede" data-reveal style={delay(140)}>
+          {successStories.lede}
+        </p>
+      </div>
+
+      <div className="split">
+        <div data-reveal>
+          <div className="prog__sub">{successStories.pursueLabel}</div>
+          <ul className="checklist">
+            {successStories.employers.map((employer) => (
+              <li key={employer}>
+                <Icon name="check" size={15} strokeWidth={3} />
+                {employer}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div data-reveal="right" style={delay(120)}>
+          <p className="lede">{successStories.entrepreneurs}</p>
+          <p className="lede" style={{ marginTop: 16, fontWeight: 600 }}>
+            {successStories.closing}
+          </p>
+          <div style={{ marginTop: 26 }}>
+            <Link className="btn btn--primary" href={routes.enquire}>
+              Enquire Today
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -519,11 +593,13 @@ export function Projects() {
           Student Projects
         </div>
         <h2 data-reveal style={delay(80)}>
-          Build a portfolio employers value
+          Build a Portfolio Employers Value
         </h2>
         <p className="lede" data-reveal style={delay(140)}>
-          Learning at AceTek is project-based. Every completed project
-          strengthens your professional portfolio.
+          {studentProjectsCopy.lede}
+        </p>
+        <p className="muted" data-reveal style={{ ...delay(180), marginTop: 12 }}>
+          {studentProjectsCopy.examplesLabel}
         </p>
       </div>
 
@@ -547,6 +623,14 @@ export function Projects() {
           </div>
         ))}
       </div>
+
+      <p
+        className="lede"
+        data-reveal
+        style={{ marginTop: 30, textAlign: "center" }}
+      >
+        {studentProjectsCopy.closing}
+      </p>
     </section>
   );
 }
@@ -665,13 +749,14 @@ export function Footer() {
     <footer className="footer">
       <div className="footer__grid">
         <div>
-          {/* Wordmark rebuilt in type so the gold "T" slab reads on dark navy. */}
-          <div className="wordmark">
-            <span>ACE</span>
-            <span className="t">T</span>
-            <span>EK</span>
-          </div>
-          <div className="footer__badge">EDUCATION</div>
+          {/* Reversed lockup: outlined wordmark and gold badge, drawn for dark navy. */}
+          <Image
+            className="footer__logo"
+            src="/brand/logo-alt.png"
+            alt="AceTek Education"
+            width={608}
+            height={56}
+          />
           <p>
             Empowering future-ready digital professionals through practical,
             AI-integrated training.
@@ -737,7 +822,7 @@ export function Footer() {
           &copy; {new Date().getFullYear()} AceTek Education. All rights
           reserved.
         </span>
-        <em>Learn &middot; Build &middot; Experience &middot; Succeed</em>
+        <em>Learn &bull; Build &bull; Experience &bull; Succeed</em>
       </div>
     </footer>
   );

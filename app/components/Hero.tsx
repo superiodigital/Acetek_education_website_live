@@ -108,7 +108,7 @@ export function Hero() {
                       href={routes.enquire}
                       tabIndex={active ? undefined : -1}
                     >
-                      Enquire now
+                      Enquire Now
                     </Link>
                   </div>
                 </div>
@@ -121,30 +121,37 @@ export function Hero() {
       {/*
        * One control, not two. Previously there were dots for every slide plus
        * thumbnails for only some, so the two disagreed about how many slides
-       * existed. Every slide now has a thumbnail and these ARE the indicator —
-       * below 1080px CSS collapses them into bars, so the same buttons serve
-       * both layouts and the counts can never drift apart again.
+       * existed. Every slide has a tab and these ARE the indicator — below
+       * 1080px CSS drops the labels and leaves the rules, so the same buttons
+       * serve both layouts and the counts can never drift apart again.
+       *
+       * The active tab's rule fills over the autoplay interval, which is handed
+       * to CSS as a variable so the animation cannot drift from the timer.
        */}
       <div
-        className="hero__cards"
+        className={`hTabs${paused ? " is-paused" : ""}`}
         role="tablist"
         aria-label={`Choose a slide, ${heroSlides.length} available`}
+        style={{ "--autoplay": `${AUTOPLAY_MS}ms` } as CSSProperties}
       >
         {heroSlides.map((slide, i) => (
           <button
             type="button"
             role="tab"
-            className={`hcard${i === index ? " hcard--active" : ""}`}
+            className={`hTab${i === index ? " hTab--active" : ""}`}
             key={slide.ctaHref}
-            style={{ backgroundImage: `url('${slide.thumb.image}')` }}
             onClick={() => go(i)}
             aria-selected={i === index}
             aria-label={`Slide ${i + 1} of ${heroSlides.length}: ${slide.thumb.title}`}
           >
-            <span className="hcard__label">
-              <b>{slide.thumb.title}</b>
-              <small>{slide.thumb.sub}</small>
+            <span className="hTab__rule">
+              {/* Remounted whenever the active slide changes, which is what
+                  restarts the fill — a CSS animation will not replay on an
+                  element that merely had a class toggled back on. */}
+              <i key={`${i}-${index}`} />
             </span>
+            <span className="hTab__num">{String(i + 1).padStart(2, "0")}</span>
+            <span className="hTab__title">{slide.thumb.title}</span>
           </button>
         ))}
       </div>

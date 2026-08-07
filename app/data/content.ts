@@ -14,6 +14,7 @@ export const routes = {
   whyAi: "/why-ai",
   traineeships: "/traineeships",
   careers: "/careers",
+  blog: "/blog",
   enquire: "/enquire",
 } as const;
 
@@ -24,6 +25,7 @@ export const navLinks = [
   { label: "Why AI", href: routes.whyAi },
   { label: "Traineeships", href: routes.traineeships },
   { label: "Careers", href: routes.careers },
+  { label: "Blog", href: routes.blog },
 ] as const;
 
 /** Banner copy and <head> metadata for each non-home route. */
@@ -67,6 +69,14 @@ export const pages = {
     metaTitle: "Career Opportunities — AceTek Education",
     metaDescription:
       "Career pathways in technology, digital marketing, business and freelancing for AceTek Education graduates.",
+  },
+  blog: {
+    eyebrow: "Blog",
+    title: "Latest Articles",
+    lede: "Writing on AI, web development and digital marketing from the AceTek Education team.",
+    metaTitle: "Blog — AceTek Education",
+    metaDescription:
+      "Articles on AI, web development and digital marketing from AceTek Education.",
   },
   enquire: {
     eyebrow: "Contact Us",
@@ -150,7 +160,7 @@ export const heroSlides: {
     accent: "digital skills",
     titleAfter: ". Transform your future.",
     lede: "Master AI-Assisted Web Development and AI-Assisted Digital Marketing through practical, industry-focused training that prepares you for today's digital workplace.",
-    ctaLabel: "Explore programmes",
+    ctaLabel: "Explore Courses",
     ctaHref: "/courses",
     image: "/media/hero.webp",
     thumb: {
@@ -160,11 +170,11 @@ export const heroSlides: {
     },
   },
   {
-    eyebrow: "Programme 01",
+    eyebrow: "AI-Assisted Web Development",
     titleBefore: "Become a modern ",
     accent: "web developer",
     titleAfter: " with AI-powered skills.",
-    lede: "Design and build modern websites using AI-powered development tools — from HTML5 and responsive design through to prompt engineering and deployment.",
+    lede: "Design and build modern websites using AI-powered development tools — core HTML, CSS and JavaScript through responsive UI, WordPress, prompt engineering and deployment.",
     ctaLabel: "View programme",
     ctaHref: "/courses/ai-assisted-web-development",
     image: "/media/prog-web.webp",
@@ -175,7 +185,7 @@ export const heroSlides: {
     },
   },
   {
-    eyebrow: "Programme 02",
+    eyebrow: "AI-Assisted Digital Marketing",
     titleBefore: "Run smarter ",
     accent: "campaigns",
     titleAfter: " with AI.",
@@ -243,23 +253,21 @@ export const values: {
   },
   {
     title: "Excellence",
-    desc: "Quality education with high professional standards.",
+    desc: "Delivering quality education with high professional standards.",
     icon: "star",
   },
   {
     title: "Integrity",
-    desc: "Honesty, transparency and accountability.",
+    desc: "Operating with honesty, transparency and accountability.",
     icon: "shield",
   },
   {
     title: "Collaboration",
-    desc: "Strong partnerships with learners and industry.",
+    desc: "Building strong partnerships with learners and industry.",
     icon: "users",
   },
   {
     title: "Lifelong Learning",
-    /* Trimmed to the source sentence: in a five-across row the appended vision
-       statement made this card several lines taller than its neighbours. */
     desc: "Encouraging continuous personal and professional development.",
     icon: "book",
   },
@@ -283,7 +291,7 @@ export const whyChoose: {
   },
   {
     title: "Workplace Traineeships",
-    desc: "Apply your knowledge through structured on-the-job learning opportunities — the step that turns a course into a career.",
+    desc: "Apply your knowledge through structured on-the-job learning opportunities.",
     icon: "briefcase",
     featured: true,
   },
@@ -307,6 +315,12 @@ export const whyChoose: {
 export const programmes: {
   kicker: string;
   title: string;
+  /**
+   * The content markdown describes each programme twice, in different words:
+   * `blurb` is the HOME → Our Programmes line, `desc` is the COURSES heading
+   * line. Both are reproduced verbatim rather than merged.
+   */
+  blurb: string;
   desc: string;
   slug: string;
   icon: IconName;
@@ -320,7 +334,9 @@ export const programmes: {
   {
     kicker: "Programme 01",
     title: "AI-Assisted Web Development",
-    desc: "Become a modern web developer equipped with AI-powered development skills — design and build modern websites using AI-powered development tools.",
+    blurb:
+      "Design and build modern websites using AI-powered development tools.",
+    desc: "Become a modern web developer equipped with AI-powered development skills.",
     slug: "ai-assisted-web-development",
     icon: "code",
     variant: "web",
@@ -356,7 +372,9 @@ export const programmes: {
   {
     kicker: "Programme 02",
     title: "AI-Assisted Digital Marketing",
-    desc: "Learn how businesses use AI to create smarter and more effective marketing campaigns — and how to manage them for measurable performance.",
+    blurb:
+      "Create and manage digital marketing campaigns using AI to improve performance and productivity.",
+    desc: "Learn how businesses use AI to create smarter and more effective marketing campaigns.",
     slug: "ai-assisted-digital-marketing",
     icon: "send",
     variant: "mkt",
@@ -483,6 +501,20 @@ export const aiFaq = {
   a: "Yes. AI is integrated into our curriculum to enhance learning and workplace productivity.",
 } as const;
 
+/**
+ * The markdown gives traineeships two separate lists — "Benefits" and "What
+ * You'll Gain". They were previously merged into one, which dropped four of the
+ * six benefits; they are kept distinct here so both survive intact.
+ */
+export const traineeshipBenefits = [
+  "Workplace Experience",
+  "Professional Mentoring",
+  "Practical Projects",
+  "Industry Exposure",
+  "Career Development",
+  "Employability Skills",
+] as const;
+
 export const traineeshipGains = [
   "Real-world confidence",
   "Teamwork experience",
@@ -490,8 +522,6 @@ export const traineeshipGains = [
   "Professional ethics",
   "Problem-solving skills",
   "Industry best practices",
-  "Professional mentoring",
-  "Industry exposure",
 ] as const;
 
 export const careerPaths: { group: string; icon: IconName; roles: string[] }[] =
@@ -541,6 +571,76 @@ export const careerPaths: { group: string; icon: IconName; roles: string[] }[] =
       ],
     },
   ];
+
+/** CAREER OPPORTUNITIES lead-ins, verbatim. */
+export const careersCopy = {
+  pathways: "Graduates may pursue careers including:",
+  freelancing:
+    "Many graduates choose to build successful freelance careers by offering:",
+} as const;
+
+/** SUCCESS STORIES, verbatim. */
+export const successStories = {
+  title: "Every Career Begins with Learning",
+  lede: "Our graduates leave with practical skills, workplace confidence and industry-relevant experience.",
+  pursueLabel: "They pursue careers in:",
+  employers: [
+    "Technology Companies",
+    "Digital Agencies",
+    "Start-ups",
+    "SMEs",
+    "Large Organisations",
+    "E-Commerce Businesses",
+  ],
+  entrepreneurs:
+    "Others become entrepreneurs, launching their own digital businesses or freelance consultancies.",
+  closing: "Your success story could be next.",
+} as const;
+
+/**
+ * BLOG. The markdown supplies titles only — no article bodies exist, so these
+ * are listed without links rather than pointing at pages that do not exist.
+ */
+export const blogArticles = [
+  "How AI Is Transforming Web Development",
+  "Beginner's Guide to Digital Marketing",
+  "Top AI Tools Every Student Should Learn",
+  "The Future of Digital Careers",
+  "Why Every Business Needs Digital Marketing",
+  "AI Prompt Engineering for Beginners",
+  "Building Your First Professional Website",
+  "SEO Trends You Should Know",
+] as const;
+
+/**
+ * ABOUT US, verbatim. Distinct from app/data/about.ts, which holds the
+ * client-supplied AceTek College Singapore copy shown further down the page.
+ */
+export const aboutUs = {
+  title: "Empowering the Next Generation of Digital Professionals",
+  paragraphs: [
+    "AceTek Education believes education should prepare learners for the future—not the past.",
+    "We specialise in practical, career-focused training that combines technical knowledge, Artificial Intelligence and workplace experience.",
+    "Our programmes are designed to help learners acquire the competencies required in today's rapidly evolving digital economy.",
+    "By integrating AI into every stage of learning, we prepare graduates who can adapt quickly, solve real business challenges and contribute meaningfully from day one.",
+  ],
+  vision:
+    "To become a leading provider of AI-powered education that empowers individuals and organisations through practical, future-ready learning.",
+  mission: [
+    "Deliver high-quality education aligned with industry needs.",
+    "Integrate Artificial Intelligence into practical learning.",
+    "Develop workplace-ready graduates.",
+    "Promote lifelong learning and continuous upskilling.",
+    "Support career advancement through practical experience.",
+  ],
+} as const;
+
+/** STUDENT PROJECTS lead-in and closing line, verbatim. */
+export const studentProjectsCopy = {
+  lede: "Learning at AceTek Education is project-based. Students develop practical projects that demonstrate real skills.",
+  examplesLabel: "Examples include:",
+  closing: "Every completed project strengthens your professional portfolio.",
+} as const;
 
 export const studentProjects: { title: string; image: string }[] = [
   { title: "Business Websites", image: "/media/project-1.svg" },
