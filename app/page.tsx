@@ -24,7 +24,7 @@ export default function Home() {
       <WhyChoose />
       <Programmes />
       <WhyAI />
-      <CampusFilm />
+      {/* <CampusFilm /> */}
       <StudentWork />
       <FinalCta />
     </>

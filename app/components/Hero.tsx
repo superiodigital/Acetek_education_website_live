@@ -2,29 +2,28 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, KeyboardEvent, TouchEvent } from "react";
 import { heroSlides, routes } from "../data/content";
+import { Icon } from "./Icons";
 
 /**
- * Full-bleed sliding hero.
+ * Full-bleed sliding hero with responsive video playback and continuous slider controls.
  *
- * Client component because the slider owns an index — the previous static hero
- * was a server component.
- *
- * The three programme thumbnails were previously decorative; they now act as
- * the slide selectors for slides 2–4, alongside a dot control covering all four
- * for keyboard and screen-reader users.
- *
- * Each slide's photo is optional: globals.css layers the scrim gradients over
- * `--slide-img`, so a missing file leaves the gradient carrying the slide.
+ * Features:
+ * 1. Continuous uninterrupted autoplay (no hover stop).
+ * 2. Previous / Next arrow navigation buttons.
+ * 3. Direct tab jump navigation with active progress indicator.
+ * 4. Keyboard navigation (ArrowLeft, ArrowRight).
+ * 5. Touch swipe gestures for mobile/tablet.
+ * 6. Active video synchronization with automatic reset and playback management.
  */
 
 const AUTOPLAY_MS = 7000;
 
 export function Hero() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const touchStartX = useRef<number | null>(null);
 
   const go = useCallback((next: number) => {
     setIndex(
@@ -32,34 +31,77 @@ export function Hero() {
     );
   }, []);
 
+  const nextSlide = useCallback(() => {
+    go(index + 1);
+  }, [go, index]);
+
+  const prevSlide = useCallback(() => {
+    go(index - 1);
+  }, [go, index]);
+
+  /* Sync video playback with active slide index */
   useEffect(() => {
-    /* Auto-advance is motion; users who opt out get a manual slider. */
-    if (
-      paused ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    videoRefs.current.forEach((video, i) => {
+      if (!video) return;
+      if (i === index) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, [index]);
+
+  /* Uninterrupted autoplay timer */
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
-    timer.current = setInterval(
-      () => setIndex((i) => (i + 1) % heroSlides.length),
-      AUTOPLAY_MS,
-    );
-    return () => clearInterval(timer.current);
-  }, [paused]);
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % heroSlides.length);
+    }, AUTOPLAY_MS);
+    return () => clearInterval(timer);
+  }, []);
+
+  /* Keyboard controls */
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prevSlide();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      nextSlide();
+    }
+  };
+
+  /* Touch swipe controls */
+  const onTouchStart = (e: TouchEvent<HTMLElement>) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const onTouchEnd = (e: TouchEvent<HTMLElement>) => {
+    if (touchStartX.current === null) return;
+    const diffX = touchStartX.current - e.changedTouches[0].clientX;
+    touchStartX.current = null;
+    if (Math.abs(diffX) > 40) {
+      if (diffX > 0) nextSlide();
+      else prevSlide();
+    }
+  };
 
   return (
     <section
       className="hero"
       id="home"
+      tabIndex={0}
+      role="region"
       aria-roledescription="carousel"
       aria-label="AceTek Education highlights"
-      /* Pausing on hover and on keyboard focus keeps the slide from changing
-         out from under someone reading or tabbing through it. */
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
+      onKeyDown={onKeyDown}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
+      {/* Slide track */}
       <div
         className="hero__track"
         style={{ transform: `translate3d(-${index * 100}%, 0, 0)` }}
@@ -70,14 +112,24 @@ export function Hero() {
             <div
               className="heroSlide"
               key={slide.ctaHref}
-              style={
-                { "--slide-img": `url('${slide.image}')` } as CSSProperties
-              }
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${heroSlides.length}`}
               aria-hidden={!active}
             >
+              {slide.video && (
+                <video
+                  ref={(el) => {
+                    videoRefs.current[i] = el;
+                  }}
+                  className="heroSlide__video"
+                  src={slide.video}
+                  muted
+                  loop
+                  playsInline
+                  aria-hidden="true"
+                />
+              )}
               <div className="hero__inner">
                 <div className="hero__copy">
                   <div className="eyebrow eyebrow--glass">
@@ -94,8 +146,6 @@ export function Hero() {
                   <p className="lede">{slide.lede}</p>
 
                   <div className="hero__cta">
-                    {/* Off-screen slides are aria-hidden, so their links must
-                        leave the tab order too, or focus lands on nothing. */}
                     <Link
                       className="btn btn--primary"
                       href={slide.ctaHref}
@@ -118,18 +168,28 @@ export function Hero() {
         })}
       </div>
 
-      {/*
-       * One control, not two. Previously there were dots for every slide plus
-       * thumbnails for only some, so the two disagreed about how many slides
-       * existed. Every slide has a tab and these ARE the indicator — below
-       * 1080px CSS drops the labels and leaves the rules, so the same buttons
-       * serve both layouts and the counts can never drift apart again.
-       *
-       * The active tab's rule fills over the autoplay interval, which is handed
-       * to CSS as a variable so the animation cannot drift from the timer.
-       */}
+      {/* Prev / Next Arrow Controllers */}
+      <button
+        type="button"
+        className="heroNavBtn heroNavBtn--prev"
+        onClick={prevSlide}
+        aria-label="Previous slide"
+      >
+        <Icon name="arrowLeft" size={20} strokeWidth={2.5} />
+      </button>
+
+      <button
+        type="button"
+        className="heroNavBtn heroNavBtn--next"
+        onClick={nextSlide}
+        aria-label="Next slide"
+      >
+        <Icon name="arrowRight" size={20} strokeWidth={2.5} />
+      </button>
+
+      {/* Bottom Control Bar with Slide Tabs */}
       <div
-        className={`hTabs${paused ? " is-paused" : ""}`}
+        className="hTabs"
         role="tablist"
         aria-label={`Choose a slide, ${heroSlides.length} available`}
         style={{ "--autoplay": `${AUTOPLAY_MS}ms` } as CSSProperties}
@@ -145,9 +205,6 @@ export function Hero() {
             aria-label={`Slide ${i + 1} of ${heroSlides.length}: ${slide.thumb.title}`}
           >
             <span className="hTab__rule">
-              {/* Remounted whenever the active slide changes, which is what
-                  restarts the fill — a CSS animation will not replay on an
-                  element that merely had a class toggled back on. */}
               <i key={`${i}-${index}`} />
             </span>
             <span className="hTab__num">{String(i + 1).padStart(2, "0")}</span>
