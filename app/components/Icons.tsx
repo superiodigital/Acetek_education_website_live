@@ -137,6 +137,19 @@ const paths = {
       <path d="m12 5 7 7-7 7" />
     </>
   ),
+  arrowLeft: (
+    <>
+      <path d="M19 12H5" />
+      <path d="m12 19-7-7 7-7" />
+    </>
+  ),
+  play: <polygon points="6 3 20 12 6 21 6 3" fill="currentColor" />,
+  pause: (
+    <>
+      <rect x="6" y="4" width="4" height="16" fill="currentColor" />
+      <rect x="14" y="4" width="4" height="16" fill="currentColor" />
+    </>
+  ),
   plus: <path d="M12 5v14M5 12h14" />,
   check: <path d="m5 13 4 4L19 7" />,
 } satisfies Record<string, ReactNode>;

@@ -1,7 +1,6 @@
 /**
  * Site copy for AceTek Education.
- * Transcribed verbatim from AceTek_Education_Website_Content.md so the
- * markdown stays the single source of truth for wording.
+ * Transcribed verbatim from content.md so the markdown stays the single source of truth for wording.
  */
 
 import type { IconName } from "../components/Icons";
@@ -115,7 +114,7 @@ export const hero = {
   ],
   /* Sample student briefs typed into the hero composer. */
   briefs: [
-    "Build a responsive landing page for a local bakery — mobile-first, fast, and ready to rank.",
+    "Build a responsive website for a modern business — mobile-first, fast, and ready to rank.",
     "Plan a 30-day social campaign for a new cafe, with AI-assisted content and SEO keywords.",
     "Rebuild my portfolio site in WordPress and optimise it for search.",
   ],
@@ -148,10 +147,7 @@ export const heroSlides: {
   ctaLabel: string;
   ctaHref: string;
   image: string;
-  /**
-   * Required, not optional: the thumbnails ARE the slide indicator, so every
-   * slide must have one or the control count stops matching the slide count.
-   */
+  video: string;
   thumb: { title: string; sub: string; image: string };
 }[] = [
   {
@@ -163,6 +159,7 @@ export const heroSlides: {
     ctaLabel: "Explore Courses",
     ctaHref: "/courses",
     image: "/media/hero.webp",
+    video: "/media/hero.mp4",
     thumb: {
       title: "Overview",
       sub: "Learn · Build · Experience",
@@ -178,6 +175,7 @@ export const heroSlides: {
     ctaLabel: "View programme",
     ctaHref: "/courses/ai-assisted-web-development",
     image: "/media/prog-web.webp",
+    video: "/media/prog-web.mp4",
     thumb: {
       title: "Web Development",
       sub: "Build with AI-powered tools",
@@ -193,25 +191,11 @@ export const heroSlides: {
     ctaLabel: "View programme",
     ctaHref: "/courses/ai-assisted-digital-marketing",
     image: "/media/prog-marketing.webp",
+    video: "/media/prog-marketing.mp4",
     thumb: {
       title: "Digital Marketing",
       sub: "Campaigns that perform",
       image: "/media/card-marketing.webp",
-    },
-  },
-  {
-    eyebrow: "Traineeships",
-    titleBefore: "Learn through real ",
-    accent: "workplace experience",
-    titleAfter: ".",
-    lede: "Our traineeship programmes bridge the gap between education and employment, letting you apply your skills in a workplace environment.",
-    ctaLabel: "How traineeships work",
-    ctaHref: "/traineeships",
-    image: "/media/traineeship-workplace.webp",
-    thumb: {
-      title: "Traineeships",
-      sub: "Real workplace experience",
-      image: "/media/card-traineeship.webp",
     },
   },
 ];
@@ -613,8 +597,7 @@ export const blogArticles = [
 ] as const;
 
 /**
- * ABOUT US, verbatim. Distinct from app/data/about.ts, which holds the
- * client-supplied AceTek College Singapore copy shown further down the page.
+ * ABOUT US, verbatim from content.md.
  */
 export const aboutUs = {
   title: "Empowering the Next Generation of Digital Professionals",
@@ -668,10 +651,10 @@ export const studentWork: {
 }[] = [
   {
     image: "/media/work-1.webp",
-    title: "Bakery landing page",
+    title: "Business website",
     programme: "Web Development",
     brief:
-      "A mobile-first single page for a local bakery, built and deployed in class.",
+      "A mobile-first corporate site for a modern business, built and deployed in class.",
     skills: ["Responsive Web Design", "AI Coding Tools", "Website Deployment"],
   },
   {
