@@ -21,7 +21,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'AceTek Education — Learn AI. Build Digital Skills. Transform Your Future.',
   description:
-    'AceTek Education delivers practical, AI-integrated training in AI-Assisted Web Development and AI-Assisted Digital Marketing, with workplace traineeships and portfolio projects.',
+    'AceTek Education delivers practical, AI-integrated training in AI-Assisted Web Development and AI-Assisted Digital Marketing, plus a Certificate-to-Diploma Hotel Management programme, with workplace traineeships and portfolio projects.',
 };
 
 export default function RootLayout({

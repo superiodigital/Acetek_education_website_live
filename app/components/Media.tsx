@@ -10,6 +10,8 @@ type MediaProps = {
   priority?: boolean;
   className?: string;
   style?: CSSProperties;
+  /** CSS object-position — the focal point kept in view when cropping. */
+  position?: string;
 };
 
 /**
@@ -28,6 +30,7 @@ export function Media({
   priority,
   className,
   style,
+  position,
 }: MediaProps) {
   return (
     <div
@@ -41,7 +44,7 @@ export function Media({
         sizes={sizes}
         priority={priority}
         unoptimized={src.endsWith('.svg')}
-        style={{ objectFit: 'cover' }}
+        style={{ objectFit: 'cover', objectPosition: position }}
       />
     </div>
   );

@@ -255,13 +255,13 @@ export function Programmes() {
           Our Programmes
         </div>
         <h2 data-reveal style={delay(80)}>
-          Two focused pathways into the{" "}
-          <span className="mark">digital economy</span>
+          Focused pathways into the{" "}
+          <span className="mark">digital economy</span> and global hospitality
         </h2>
         <p className="lede" data-reveal style={delay(140)}>
-          Both programmes combine classroom training, practical workshops, AI
-          tools, real business projects, industry case studies and workplace
-          learning.
+          Every programme pairs structured learning with practical, real-world
+          experience — from AI-powered digital skills to hands-on hotel
+          training.
         </p>
       </div>
 
@@ -270,7 +270,7 @@ export function Programmes() {
           <article
             className="prog"
             key={programme.title}
-            data-reveal={i === 0 ? "left" : "right"}
+            data-reveal
             style={delay(i * 100)}
           >
             <Media
@@ -278,6 +278,7 @@ export function Programmes() {
               alt={`${programme.title} programme`}
               ratio="16 / 9"
               className="prog__media"
+              position={programme.imagePosition}
             />
             <div className="prog__top">
               <div
@@ -309,7 +310,10 @@ export function Programmes() {
             </p>
 
             <div className="prog__foot">
-              <Link className="btn btn--primary" href={routes.enquire}>
+              <Link
+                className="btn btn--primary"
+                href={`${routes.courses}/${programme.slug}`}
+              >
                 Learn More
               </Link>
             </div>
@@ -771,6 +775,11 @@ export function Footer() {
             </li>
             <li>
               <Link href={routes.courses}>AI-Assisted Digital Marketing</Link>
+            </li>
+            <li>
+              <Link href={`${routes.courses}/hotel-management`}>
+                Hotel Management
+              </Link>
             </li>
             <li>
               <Link href={routes.traineeships}>Traineeships</Link>

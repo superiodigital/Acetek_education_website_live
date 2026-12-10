@@ -2383,6 +2383,269 @@ h3,
   color: var(--color-neutral-600);
   margin-bottom: 18px;
 }
+.otherCourses {
+  display: grid;
+  gap: 20px;
+}
+
+/* Three programmes: three columns on wide screens. */
+@media (min-width: 1081px) {
+  .courseGrid,
+  .progGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .progGrid .prog {
+    padding: 28px;
+  }
+}
+
+/* Programme highlights (stipend, duration, …) */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.statGrid__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px 24px;
+  background: var(--color-neutral-50);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+.statGrid__item b {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-primary-600);
+}
+.statGrid__item span {
+  font-size: 14px;
+  color: var(--color-neutral-600);
+}
+
+/* Programme stages (certificate → diploma) */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+}
+.stage {
+  display: flex;
+  gap: 20px;
+  padding: 28px;
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+}
+.stage__n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-600);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+}
+.stage h3 {
+  font-size: 19px;
+  margin: 2px 0 6px;
+}
+.stage__when {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary-500);
+  margin-bottom: 10px;
+}
+.stage p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-neutral-600);
+}
+
+.split--media {
+  align-items: center;
+}
+
+/* Why choose this programme */
+.reasonGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.reasonGrid__item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 22px;
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+.reasonGrid__item b {
+  font-size: 16px;
+}
+.reasonGrid__item p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-neutral-600);
+}
+
+/* Further-study destinations */
+.destLede {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-neutral-600);
+  margin: 8px 0 18px;
+}
+.destList {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+.destList li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  background: var(--color-neutral-0);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+.destList svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-primary-500);
+}
+.destList b {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+.destList span {
+  font-size: 14px;
+  color: var(--color-neutral-600);
+}
+
+/* ---- Hotel Management page (mirrors its PDF) ---- */
+/* Hero matches PageHero; these only space the two extra lines. */
+.hotelHero__qual {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #fff;
+}
+.hotelHero__cta {
+  margin-top: 26px;
+}
+/* Two-up stats beside the image; doubled class so no 4-column rule wins. */
+.statGrid.statGrid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.statGrid__item b {
+  overflow-wrap: anywhere;
+  font-size: clamp(19px, 1.7vw, 24px);
+}
+@media (max-width: 560px) {
+  .statGrid.statGrid--two {
+    grid-template-columns: 1fr;
+  }
+}
+.hotelBlock {
+  margin-top: 40px;
+}
+.hotelSub {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: var(--color-primary-600);
+}
+.hotelSub--lg {
+  font-size: clamp(22px, 2.2vw, 28px);
+  color: var(--color-neutral-900);
+}
+.checklist.hotelList {
+  grid-template-columns: 1fr;
+}
+.topicGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+  list-style: none;
+  padding: 0;
+}
+.topicGrid li {
+  padding: 18px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--color-neutral-50);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+.destList--row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hotelRegister {
+  background: var(--color-primary-800);
+  color: #fff;
+}
+.hotelRegister h2 {
+  color: #fff;
+}
+.hotelRegister__tag {
+  margin-top: 16px;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 600;
+  color: var(--color-primary-300);
+}
+.hotelRegister__formTitle {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+.hotelForm .field label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 860px) {
+  .destList--row {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .topicGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1080px) {
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reasonGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .stages {
+    grid-template-columns: 1fr;
+  }
+  .reasonGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .statGrid,
+  .reasonGrid {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (max-width: 1080px) {
   .approach {

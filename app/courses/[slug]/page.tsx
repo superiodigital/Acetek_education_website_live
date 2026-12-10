@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CourseDetail } from "../../components/CourseSections";
+import { HotelProgramme } from "../../components/HotelProgramme";
 import { PageHero } from "../../components/sections";
 import { programmes } from "../../data/content";
 
@@ -35,6 +36,9 @@ export default async function CoursePage({ params }: PageProps) {
 
   /* Renders the 404 page for any slug that isn't a real programme. */
   if (!course) notFound();
+
+  /* Hotel Management follows its own source document section for section. */
+  if (course.variant === "hotel") return <HotelProgramme />;
 
   return (
     <>
