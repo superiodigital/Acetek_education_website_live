@@ -43,7 +43,7 @@ export const pages = {
     lede: "Practical, industry-focused programmes combining classroom training, AI tools, real business projects and workplace learning.",
     metaTitle: "Courses — AceTek Education",
     metaDescription:
-      "AI-Assisted Web Development and AI-Assisted Digital Marketing — curriculum, who each programme suits, and how learning is delivered.",
+      "AI-Assisted Web Development, AI-Assisted Digital Marketing and the Certificate leading to Diploma in Hotel Management — curriculum, who each programme suits, and how learning is delivered.",
   },
   whyAi: {
     eyebrow: "Why Learn AI",
@@ -308,8 +308,10 @@ export const programmes: {
   desc: string;
   slug: string;
   icon: IconName;
-  variant: "web" | "mkt";
+  variant: "web" | "mkt" | "hotel";
   image: string;
+  /** Focal point for cropping `image` (CSS object-position). */
+  imagePosition?: string;
   /** Roles from the CAREER OPPORTUNITIES section that this programme feeds. */
   careerRoles: string[];
   learn: string[];
@@ -392,7 +394,170 @@ export const programmes: {
       "Entrepreneurs",
     ],
   },
+  /* Transcribed from Hotel_Management_Website_Content.pdf. */
+  {
+    kicker: "Programme 03",
+    title: "Certificate in Hotel Management leading to Diploma in Hotel Management (E-Learning)",
+    blurb:
+      "Earn while you learn — build your future in the global hospitality industry.",
+    desc: "Designed for aspiring hospitality professionals, this programme combines structured academic learning with hands-on hotel experience. Students can continue their academic studies through e-learning while undergoing practical training.",
+    slug: "hotel-management",
+    icon: "star",
+    variant: "hotel",
+    /* Wide thumbnail for cards; the detail page hero uses its own portrait. */
+    image: "/media/hotel-thumbnail.webp",
+    careerRoles: [
+      "Front Office Associate",
+      "Guest Relations Associate",
+      "Food and Beverage Service Associate",
+      "Housekeeping Associate",
+      "Hotel Operations Assistant",
+      "Hospitality Services Coordinator",
+    ],
+    learn: [
+      "Front Office Operations",
+      "Housekeeping Operations",
+      "Food and Beverage Service",
+      "Hotel Operations and Management",
+      "Guest Relations and Customer Service",
+      "Hospitality Communication",
+      "Professional Grooming and Workplace Etiquette",
+      "Fundamentals of Hospitality Business Management",
+    ],
+    suitableFor: ["Aspiring hospitality professionals"],
+  },
 ];
+
+/**
+ * Hotel Management detail page — every string is verbatim from
+ * Hotel_Management_Website_Content.pdf, in the PDF's own order. The page
+ * component adds no headings or labels of its own.
+ */
+export const hotelManagementPage = {
+  hero: {
+    eyebrow: "Hospitality Education",
+    title: "Earn While You Learn",
+    lede: "Build your future in the global hospitality industry",
+    qualification:
+      "Certificate in Hotel Management leading to Diploma in Hotel Management (E-Learning)",
+    cta: "Enquire Now",
+    image: "/media/hotel-thumbnail.webp",
+  },
+  glance: {
+    title: "Learn. Earn. Graduate. Progress.",
+    highlights: [
+      { value: "INR 9,000", label: "Monthly training stipend" },
+      { value: "6–12 months", label: "On-the-Job Training" },
+      { value: "Food & stay", label: "Provided during training" },
+      { value: "International Diploma", label: "Upon successful completion" },
+    ],
+    aboutTitle: "About the programme",
+    about:
+      "Designed for aspiring hospitality professionals, this programme combines structured academic learning with hands-on hotel experience. Students can continue their academic studies through e-learning while undergoing practical training.",
+  },
+  journey: {
+    eyebrow: "01 / Your Learning Journey",
+    title: "How the programme works",
+    stages: [
+      {
+        n: "01",
+        title: "Certificate in Hotel Management",
+        when: "First 3 months",
+        desc: "Develop foundational hospitality knowledge and skills. Commence On-the-Job Training from the first month. Obtain a certificate upon successful completion of this stage.",
+      },
+      {
+        n: "02",
+        title: "Diploma in Hotel Management",
+        when: "E-Learning",
+        desc: "Progress to diploma-level studies while continuing to gain practical hospitality experience. Obtain your diploma upon successful completion of all programme requirements and assessments.",
+      },
+    ],
+    earn: {
+      title: "Earn While You Learn",
+      lede: "Gain practical experience in a professional hotel environment while pursuing your academic qualification.",
+      points: [
+        "6 to 12 months of practical industry training",
+        "Monthly training stipend of INR 9,000",
+        "Food and accommodation provided",
+        "Exposure to real-world hotel operations",
+        "Develop professional and interpersonal skills",
+      ],
+      image: "/media/hotel-lobby.webp",
+    },
+  },
+  experience: {
+    eyebrow: "02 / Programme Experience",
+    title: "Build practical hospitality skills",
+    learnTitle: "What you will learn",
+    learnLede:
+      "Explore key areas of hotel management and hospitality operations:",
+    learn: [
+      "Front Office Operations",
+      "Housekeeping Operations",
+      "Food and Beverage Service",
+      "Hotel Operations and Management",
+      "Guest Relations and Customer Service",
+      "Hospitality Communication",
+      "Professional Grooming and Workplace Etiquette",
+      "Fundamentals of Hospitality Business Management",
+    ],
+    whyTitle: "Why choose this programme?",
+    reasons: [
+      {
+        title: "Earn while studying",
+        desc: "Receive a monthly training stipend during practical training.",
+      },
+      {
+        title: "Real-world experience",
+        desc: "Gain exposure to professional hotel operations from the first month.",
+      },
+      {
+        title: "Flexible learning",
+        desc: "Continue diploma studies through e-learning alongside practical training.",
+      },
+      {
+        title: "International qualification",
+        desc: "Work towards a diploma awarded by an overseas educational institution.",
+      },
+      {
+        title: "Global education pathways",
+        desc: "Explore further study options in Singapore, Mauritius and Malaysia.",
+      },
+    ],
+  },
+  nextStep: {
+    eyebrow: "03 / Your Next Step",
+    title: "Your gateway to global opportunities",
+    lede: "Upon successful completion, explore further education pathways in these destinations.",
+    destinations: [
+      {
+        name: "Singapore",
+        desc: "Higher-level hospitality and business qualifications.",
+      },
+      { name: "Mauritius", desc: "Further study in hospitality and tourism." },
+      {
+        name: "Malaysia",
+        desc: "Academic progression in hospitality and related disciplines.",
+      },
+    ],
+    careerTitle: "Potential career pathways",
+    career:
+      "Develop foundational skills relevant to hospitality roles such as front office associate, guest relations associate, food and beverage service associate, housekeeping associate, hotel operations assistant and hospitality services coordinator.",
+  },
+  register: {
+    title: "Start your hospitality journey today",
+    tagline: "Don’t just study hospitality. Experience it.",
+    formTitle: "Register your interest",
+    fields: {
+      name: "Full name",
+      mobile: "Mobile number",
+      email: "Email address",
+      city: "City / State",
+      qualification: "Highest educational qualification",
+    },
+    submit: "Submit Enquiry",
+  },
+} as const;
 
 /** From "Learning Approach" in the content markdown — names only, as given. */
 export const learningApproach: { title: string; icon: IconName }[] = [
@@ -540,6 +705,18 @@ export const careerPaths: { group: string; icon: IconName; roles: string[] }[] =
         "E-Commerce Executive",
         "Digital Transformation Assistant",
         "Customer Experience Executive",
+      ],
+    },
+    {
+      group: "Hospitality",
+      icon: "star",
+      roles: [
+        "Front Office Associate",
+        "Guest Relations Associate",
+        "Food and Beverage Service Associate",
+        "Housekeeping Associate",
+        "Hotel Operations Assistant",
+        "Hospitality Services Coordinator",
       ],
     },
     {
@@ -785,6 +962,7 @@ export function faqsFor(topic: FaqTopic): readonly FaqItem[] {
 export const programmeOptions = [
   "AI-Assisted Web Development",
   "AI-Assisted Digital Marketing",
+  "Hotel Management (Certificate to Diploma)",
   "Traineeship opportunities",
   "Corporate / partnership enquiry",
 ] as const;

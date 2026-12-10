@@ -23,13 +23,13 @@ export function CourseList() {
           Our Programmes
         </div>
         <h2 data-reveal style={delay(80)}>
-          Two focused pathways into the{" "}
-          <span className="mark">digital economy</span>
+          Focused pathways into the{" "}
+          <span className="mark">digital economy</span> and global hospitality
         </h2>
         <p className="lede" data-reveal style={delay(140)}>
-          Both programmes combine classroom training, practical workshops, AI
-          tools, real business projects, industry case studies and workplace
-          learning.
+          Every programme pairs structured learning with practical, real-world
+          experience — from AI-powered digital skills to hands-on hotel
+          training.
         </p>
       </div>
 
@@ -38,7 +38,7 @@ export function CourseList() {
           <article
             className="courseCard"
             key={course.slug}
-            data-reveal={i === 0 ? "left" : "right"}
+            data-reveal
             style={delay(i * 100)}
           >
             <Media
@@ -46,6 +46,7 @@ export function CourseList() {
               alt={`${course.title} programme`}
               ratio="16 / 9"
               className="courseCard__media"
+              position={course.imagePosition}
             />
 
             <div className="courseCard__body">
@@ -61,7 +62,8 @@ export function CourseList() {
                 </span>
                 <span>
                   <Icon name="users" size={15} />
-                  {course.suitableFor.length} learner profiles
+                  {course.suitableFor.length} learner{" "}
+                  {course.suitableFor.length === 1 ? "profile" : "profiles"}
                 </span>
                 <span>
                   <Icon name="briefcase" size={15} />
@@ -149,7 +151,7 @@ export function LearningApproach() {
    Detail page body
    --------------------------------------------------------------- */
 export function CourseDetail({ course }: { course: Course }) {
-  const other = programmes.find((p) => p.slug !== course.slug);
+  const others = programmes.filter((p) => p.slug !== course.slug);
 
   return (
     <>
@@ -265,22 +267,22 @@ export function CourseDetail({ course }: { course: Course }) {
           </div>
 
           <div data-reveal="right" style={delay(160)}>
-            <div className="prog__sub">How you&apos;ll learn</div>
-            <div className="approach approach--compact">
-              {learningApproach.map((mode) => (
-                <div className="approach__item" key={mode.title}>
-                  <div className="tile tile--sm">
-                    <Icon name={mode.icon} size={18} />
-                  </div>
-                  <b>{mode.title}</b>
+                <div className="prog__sub">How you&apos;ll learn</div>
+                <div className="approach approach--compact">
+                  {learningApproach.map((mode) => (
+                    <div className="approach__item" key={mode.title}>
+                      <div className="tile tile--sm">
+                        <Icon name={mode.icon} size={18} />
+                      </div>
+                      <b>{mode.title}</b>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
-      {other && (
+      {others.length > 0 && (
         <section
           style={{
             background: "var(--color-neutral-50)",
@@ -290,25 +292,35 @@ export function CourseDetail({ course }: { course: Course }) {
           <div className="sectionHead sectionHead--center">
             <h2 data-reveal>Also available</h2>
           </div>
-          <div className="otherCourse" data-reveal style={delay(80)}>
-            <Media
-              src={other.image}
-              alt={`${other.title} programme`}
-              ratio="16 / 9"
-              className="otherCourse__media"
-              sizes="(max-width: 860px) 100vw, 40vw"
-            />
-            <div className="otherCourse__body">
-              <div className="prog__kicker">{other.kicker}</div>
-              <h3>{other.title}</h3>
-              <p>{other.desc}</p>
-              <Link
-                className="btn btn--secondary"
-                href={`${routes.courses}/${other.slug}`}
+          <div className="otherCourses">
+            {others.map((other, i) => (
+              <div
+                className="otherCourse"
+                key={other.slug}
+                data-reveal
+                style={delay(80 + i * 80)}
               >
-                View programme
-              </Link>
-            </div>
+                <Media
+                  src={other.image}
+                  alt={`${other.title} programme`}
+                  ratio="16 / 9"
+                  className="otherCourse__media"
+                  position={other.imagePosition}
+                  sizes="(max-width: 860px) 100vw, 40vw"
+                />
+                <div className="otherCourse__body">
+                  <div className="prog__kicker">{other.kicker}</div>
+                  <h3>{other.title}</h3>
+                  <p>{other.desc}</p>
+                  <Link
+                    className="btn btn--secondary"
+                    href={`${routes.courses}/${other.slug}`}
+                  >
+                    View programme
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       )}
