@@ -429,7 +429,8 @@ export const programmes: {
 ];
 
 /**
- * Hotel Management detail page — every string is verbatim from
+ * Hotel Management detail page — apart from the internship duration (6 to 9
+ * months, changed on request), every string is verbatim from
  * Hotel_Management_Website_Content.pdf, in the PDF's own order. The page
  * component adds no headings or labels of its own.
  */
@@ -447,7 +448,7 @@ export const hotelManagementPage = {
     title: "Learn. Earn. Graduate. Progress.",
     highlights: [
       { value: "INR 9,000", label: "Monthly training stipend" },
-      { value: "6–12 months", label: "On-the-Job Training" },
+      { value: "6–9 months", label: "Internship" },
       { value: "Food & stay", label: "Provided during training" },
       { value: "International Diploma", label: "Upon successful completion" },
     ],
@@ -476,7 +477,7 @@ export const hotelManagementPage = {
       title: "Earn While You Learn",
       lede: "Gain practical experience in a professional hotel environment while pursuing your academic qualification.",
       points: [
-        "6 to 12 months of practical industry training",
+        "6 to 9 months internship",
         "Monthly training stipend of INR 9,000",
         "Food and accommodation provided",
         "Exposure to real-world hotel operations",
